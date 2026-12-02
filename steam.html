@@ -54,7 +54,7 @@ td.b{font-weight:600}
 .embed{padding:0}
 .embed iframe{border:0;width:100%;height:100%;background:var(--bg)}
 /* yol haritası */
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:38vh}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:100%;max-height:56vh}
 .ph{background:var(--pan);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:4px;padding:2.4vh 1.6vw;display:flex;flex-direction:column}
 .ph .no{font:700 12px "Segoe UI";letter-spacing:.2em;color:var(--mut)}
 .ph h4{font:700 clamp(20px,1.9vw,30px) "Segoe UI";margin:.8vh 0 1vh}
@@ -64,16 +64,27 @@ td.b{font-weight:600}
 /* tarihler (boş bırakılır, ekip doldurur) */
 .tr-in{font:600 clamp(13px,1.1vw,16px) "Segoe UI";color:var(--amb);background:transparent;border:1px solid transparent;border-radius:3px;padding:2px 6px;margin-left:-6px;width:100%;outline:none}
 .tr-in::placeholder{color:#5d666c}
-.ph .dt{display:flex;align-items:center;gap:8px;margin-bottom:1.4vh;font:700 11px "Segoe UI";letter-spacing:.18em;color:var(--mut)}
+.ph .dt{display:flex;align-items:center;gap:10px;margin-bottom:2vh;font:700 12px "Segoe UI";letter-spacing:.18em;color:var(--mut)}
+.ph .dt .tr-in{font-size:clamp(16px,1.4vw,22px)}
 .ph .dt .tr-in{flex:1;margin-left:0}
-.ms{margin-top:3.2vh}
-.ms .ttl{font:700 12px "Segoe UI";letter-spacing:.2em;color:var(--mut);margin-bottom:1.4vh}
-.msl{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;position:relative}
-.msl::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
-.mi{position:relative;padding-top:22px}
-.mi::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
-.mi b{display:block;font:600 clamp(12px,1.02vw,15px)/1.3 "Segoe UI";color:var(--tx)}
-.mi span{display:block;font:clamp(11px,.85vw,13px)/1.35 "Segoe UI";color:var(--mut);margin:3px 0 4px}
+/* çıkışa giden yol */
+.rl{display:grid;grid-template-columns:1fr clamp(260px,24vw,400px);gap:4vw;height:100%}
+.tl{list-style:none;display:flex;flex-direction:column;justify-content:space-between;height:100%;position:relative;counter-reset:m}
+.tl::before{content:"";position:absolute;left:clamp(17px,1.4vw,23px);top:2vh;bottom:2vh;width:2px;background:var(--line)}
+.tl li{counter-increment:m;display:grid;grid-template-columns:clamp(36px,2.9vw,48px) 1fr clamp(170px,14vw,240px);gap:1.6vw;align-items:center;position:relative}
+.tl li::before{content:counter(m);width:clamp(36px,2.9vw,48px);height:clamp(36px,2.9vw,48px);border-radius:50%;background:var(--bg);border:2px solid var(--teal);display:grid;place-items:center;font:700 clamp(15px,1.25vw,20px) "Segoe UI";color:var(--teal)}
+.tl li.big::before{background:var(--teal);color:var(--bg)}
+.tl b{display:block;font:700 clamp(18px,1.7vw,28px)/1.2 "Segoe UI"}
+.tl span{display:block;font:clamp(14px,1.15vw,18px)/1.35 "Segoe UI";color:var(--mut);margin-top:2px}
+.tl .tr-in{font-size:clamp(17px,1.45vw,24px);text-align:right;border-bottom:1px dashed var(--line)}
+body.edit .tl .tr-in{border:1px solid var(--amb)}
+.sp{background:var(--pan);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;padding:4vh 2vw;text-align:center}
+.slogo{display:flex;align-items:center;gap:14px;font:700 clamp(26px,2.6vw,42px) "Segoe UI";letter-spacing:.12em;color:#fff}
+.slogo i{width:clamp(52px,4.6vw,78px);aspect-ratio:1;background:#fff;-webkit-mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/steam.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/steam.svg) center/contain no-repeat}
+.sp img{width:clamp(110px,10vw,170px);border-radius:8px;border:1px solid var(--line)}
+.sp .gn{font:700 clamp(18px,1.6vw,26px) "Segoe UI";letter-spacing:.06em}
+.sp .k{font:700 12px "Segoe UI";letter-spacing:.22em;color:var(--mut)}
+.sp .tr-in{font:700 clamp(22px,2vw,34px) "Segoe UI";text-align:center;color:var(--amb)}
 body.edit .tr-in{border-color:var(--amb);background:rgba(224,163,58,.08)}
 #ed{position:fixed;left:18px;bottom:14px;z-index:6;display:flex;gap:8px;align-items:center;font:600 12px "Segoe UI";letter-spacing:.12em;color:var(--mut)}
 #ed button{font:600 12px "Segoe UI";letter-spacing:.12em;background:var(--pan);color:var(--tx);border:1px solid var(--line);padding:7px 12px;border-radius:3px;cursor:pointer;opacity:.55}
@@ -156,15 +167,24 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
     <div class="ph"><div class="no">AŞAMA 3</div><h4>Ekip</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama3" readonly placeholder="—" aria-label="Aşama 3 hedef tarihi"></div><ul><li>2 · 3 · 4 kişilik işler</li><li>Sessizlik</li><li>Kaçış ve Av, sinematikler</li></ul><div class="out">İki operasyon hazır</div></div>
     <div class="ph"><div class="no">AŞAMA 4</div><h4>Steam</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama4" readonly placeholder="—" aria-label="Aşama 4 hedef tarihi"></div><ul><li>Cila ve test</li><li>Steam sayfası</li></ul><div class="out">Steam sürümü</div></div>
   </div>
-  <div class="ms"><div class="ttl">ÇIKIŞA GİDEN YOL</div><div class="msl">
-      <div class="mi"><b>Steam sayfası açılır</b><span>“Yakında” sayfası; istek listesi toplanmaya başlar</span><input class="tr-in" data-tarih="steam_sayfasi" readonly placeholder="—" aria-label="Steam sayfası açılır tarihi"></div>
-      <div class="mi"><b>İlk fragman</b><span>Oynanış fragmanı ve basın duyurusu</span><input class="tr-in" data-tarih="fragman" readonly placeholder="—" aria-label="İlk fragman tarihi"></div>
-      <div class="mi"><b>Kapalı test</b><span>Steam Playtest ile ilk dış oyuncular</span><input class="tr-in" data-tarih="kapali_test" readonly placeholder="—" aria-label="Kapalı test tarihi"></div>
-      <div class="mi"><b>Herkese açık demo</b><span>Operasyon 1 · Kaçış oynanabilir</span><input class="tr-in" data-tarih="demo" readonly placeholder="—" aria-label="Herkese açık demo tarihi"></div>
-      <div class="mi"><b>Çıkış tarihi duyurusu</b><span>Tarih bir vitrinde ya da fragmanla açıklanır</span><input class="tr-in" data-tarih="tarih_duyurusu" readonly placeholder="—" aria-label="Çıkış tarihi duyurusu tarihi"></div>
-      <div class="mi"><b>Steam çıkışı</b><span>Oyun satışa açılır</span><input class="tr-in" data-tarih="cikis" readonly placeholder="—" aria-label="Steam çıkışı tarihi"></div>
-      <div class="mi"><b>İlk güncelleme</b><span>Oyuncu geri bildirimiyle düzeltmeler</span><input class="tr-in" data-tarih="ilk_guncelleme" readonly placeholder="—" aria-label="İlk güncelleme tarihi"></div>
-  </div></div></div>
+</div></section>
+
+<section class="slide">
+  <div class="kick">05 · STEAM ÇIKIŞI</div>
+  <h1>Çıkışa giden yol</h1>
+  <div class="sub">Steam'e çıkan bağımsız oyunların izlediği adımlar. Tarihleri ekip belirler.</div>
+  <div class="content"><div class="rl">
+    <ol class="tl">
+      <li><div><b>Steam sayfası açılır</b><span>“Yakında” sayfası; istek listesi toplanmaya başlar</span></div><input class="tr-in" data-tarih="steam_sayfasi" readonly placeholder="—" aria-label="Steam sayfası açılır tarihi"></li>
+      <li><div><b>İlk fragman</b><span>Oynanış fragmanı ve basın duyurusu</span></div><input class="tr-in" data-tarih="fragman" readonly placeholder="—" aria-label="İlk fragman tarihi"></li>
+      <li><div><b>Kapalı test</b><span>Steam Playtest ile ilk dış oyuncular</span></div><input class="tr-in" data-tarih="kapali_test" readonly placeholder="—" aria-label="Kapalı test tarihi"></li>
+      <li><div><b>Herkese açık demo</b><span>Operasyon 1 · Kaçış oynanabilir</span></div><input class="tr-in" data-tarih="demo" readonly placeholder="—" aria-label="Herkese açık demo tarihi"></li>
+      <li><div><b>Çıkış tarihi duyurusu</b><span>Tarih bir vitrinde ya da fragmanla açıklanır</span></div><input class="tr-in" data-tarih="tarih_duyurusu" readonly placeholder="—" aria-label="Çıkış tarihi duyurusu tarihi"></li>
+      <li class="big"><div><b>Steam çıkışı</b><span>Oyun satışa açılır</span></div><input class="tr-in" data-tarih="cikis" readonly placeholder="—" aria-label="Steam çıkışı tarihi"></li>
+      <li><div><b>İlk güncelleme</b><span>Oyuncu geri bildirimiyle düzeltmeler</span></div><input class="tr-in" data-tarih="ilk_guncelleme" readonly placeholder="—" aria-label="İlk güncelleme tarihi"></li>
+    </ol>
+    <div class="sp"><div class="slogo"><i aria-hidden="true"></i>STEAM</div><img src="media/kapsam/ikon.png" alt="Project Silent ikonu"><div class="gn">PROJECT SILENT</div><div class="k">ÇIKIŞ TARİHİ</div><input class="tr-in" data-tarih="cikis" readonly placeholder="—" aria-label="Steam çıkış tarihi (büyük)"></div>
+  </div></div>
 </section>
 
 <section class="slide end">

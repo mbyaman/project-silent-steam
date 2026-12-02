@@ -57,6 +57,8 @@
   save.onclick=push;
   $('tokOk').onclick=()=>{const v=$('tokIn').value.trim();if(!v)return;localStorage.setItem(TK,v);$('tokIn').value='';tok.classList.remove('on');push();};
   $('tokIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('tokOk').click();});
+  // aynı tarih iki yerde duruyorsa birlikte değişsin
+  ins.forEach(i=>i.addEventListener('input',()=>ins.forEach(o=>{if(o!==i&&o.dataset.tarih===i.dataset.tarih)o.value=i.value;})));
   ins.forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!i.readOnly)push();if(e.key==='Escape')cancel.click();}));
   load();
 })();
