@@ -45,7 +45,7 @@ td.b{font-weight:600}
 .tabs button.on{background:var(--acc);border-color:var(--acc)}
 .tabs button:disabled{opacity:.4;cursor:default}
 #opinfo h4{font:700 clamp(18px,1.6vw,24px) "Segoe UI";margin-bottom:6px}
-#opinfo p{font:clamp(13px,1.05vw,16px)/1.5 "Segoe UI";color:var(--mut);margin-bottom:12px}
+#opinfo p{font:clamp(13px,1.05vw,16px)/1.55 "Segoe UI";color:var(--mut);margin-bottom:12px}
 #opinfo ol{list-style:none;counter-reset:s}
 #opinfo li{counter-increment:s;position:relative;padding:8px 0 8px 34px;border-top:1px solid var(--line);font:clamp(13px,1.05vw,16px)/1.4 "Segoe UI";color:var(--mut);transition:color .2s}
 #opinfo li::before{content:counter(s);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--pan2);display:grid;place-items:center;font:700 11px "Segoe UI"}
@@ -54,16 +54,34 @@ td.b{font-weight:600}
 .embed{padding:0}
 .embed iframe{border:0;width:100%;height:100%;background:var(--bg)}
 /* içerik */
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.ph{background:var(--pan);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:4px;padding:2.6vh 1.6vw}
-.ph h4{font:700 clamp(19px,1.7vw,27px) "Segoe UI";margin-bottom:.6vh}
-.ph p{font:clamp(13px,1vw,16px)/1.45 "Segoe UI";color:var(--mut);margin-bottom:1.6vh;padding-bottom:1.6vh;border-bottom:1px solid var(--line)}
-.ph ul{list-style:none;font:clamp(13px,1.08vw,17px)/1.45 "Segoe UI";color:#d9d5cb}
-.ph li{padding-left:14px;position:relative;margin-bottom:.9vh}
-.ph li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;background:var(--teal)}
-.ph li i{font-style:normal;color:var(--mut)}
-.jam{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:2.6vh;padding:1.6vh 1.6vw;border:1px solid var(--line);border-radius:4px;font:clamp(13px,1.05vw,16px) "Segoe UI";color:var(--mut)}
-.jam b{font:700 11px "Segoe UI";letter-spacing:.18em;color:var(--tx);margin-right:6px}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:1.2vh}
+.topics button{display:flex;align-items:center;gap:12px;background:var(--pan);border:1px solid var(--line);border-bottom:3px solid var(--line);color:var(--mut);font:600 clamp(14px,1.15vw,18px) "Segoe UI";padding:1.2vh 1vw;cursor:pointer;text-align:left;border-radius:3px}
+.topics button:hover{color:var(--tx)}
+.topics button i{font-style:normal;flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font-size:13px}
+.topics button.on{color:var(--tx);border-bottom-color:var(--acc);background:var(--pan2)}
+.topics button.on i{background:var(--acc);border-color:var(--acc);color:#fff}
+.tpanes{position:relative;margin-top:2.4vh}
+.tp{position:absolute;inset:0;display:none;grid-template-columns:1.1fr 1fr;gap:3vw}
+.tp.on{display:grid}
+.tp-full.on{display:block}
+.tp-full iframe{width:100%;height:100%;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.tp-ops{grid-template-columns:1.35fr 1fr}
+.vis{min-height:0;display:flex;flex-direction:column}
+.vis>img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.vis figcaption{display:flex;justify-content:space-between;gap:12px;font:600 12px "Segoe UI";letter-spacing:.16em;color:var(--mut);margin-top:8px}
+.vis figcaption b{color:var(--amb);font-weight:700;margin-left:10px}
+.gal .gimg{flex:1;min-height:0;border-radius:4px;border:1px solid var(--line);overflow:hidden;background:#0b0f11}
+.gal .gimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gth{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.gth button{padding:0;border:2px solid transparent;border-radius:3px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:16/10;opacity:.5}
+.gth button.on{border-color:var(--acc);opacity:1}
+.gth img{width:100%;height:100%;object-fit:cover;display:block}
+.txt{min-height:0;overflow-y:auto;padding-right:8px}
+.txt .lead{font:clamp(15px,1.2vw,19px)/1.5 "Segoe UI";color:var(--tx);padding-bottom:1.6vh;margin-bottom:.6vh;border-bottom:1px solid var(--line)}
+.txt dt{font:700 clamp(15px,1.15vw,18px) "Segoe UI";color:var(--tx);margin-top:1.3vh;padding-left:14px;position:relative}
+.txt dt::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;background:var(--teal)}
+.txt dd{font:clamp(13px,1.02vw,16px)/1.5 "Segoe UI";color:var(--mut);padding-left:14px;margin-top:2px}
+.tp-ops .tabs{margin-top:1.6vh}
 /* tarihler (boş bırakılır, ekip doldurur) */
 .tr-in{font:600 clamp(13px,1.1vw,16px) "Segoe UI";color:var(--amb);background:transparent;border:1px solid transparent;border-radius:3px;padding:2px 6px;margin-left:-6px;width:100%;outline:none}
 .tr-in::placeholder{color:#5d666c}
@@ -124,69 +142,73 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
   <div class="ru">СОВ. СЕКРЕТНО</div>
 </section>
 
-<section class="slide">
-  <div class="kick">01 · KAPSAM</div>
-  <h1>Jam'den Steam'e</h1>
-  <div class="sub">Çekirdek aynı kalır: ekip konuşarak bir Sovyet denizaltısını yönetir. Steam sürümü bunu 4 kişiye, ayrı odalara ve operasyonlara büyütür.</div>
-  <div class="content"><div class="two">
-    <div><img src="media/kapsam/coop_kabin.jpg" alt="Jam sürümü: tek kabin"><div class="cap">BUGÜN · JAM SÜRÜMÜ</div></div>
-    <div>
-      <table>
-        <tr><th></th><th>JAM</th><th class="s">STEAM</th></tr>
-        <tr><td class="k">OYUNCU</td><td class="a">2 kişi</td><td class="b">4 kişi; kaptan önde kalır, ekip odalarda</td></tr>
-        <tr><td class="k">GEMİ</td><td class="a">Tek kabin</td><td class="b">6 oda: Kaptan, Radar, Yatakhane, Elektrik, Torpido, Motor-Akü</td></tr>
-        <tr><td class="k">İLETİŞİM</td><td class="a">Aynı oda</td><td class="b">Yakın ses + odalar arası konuşma boruları</td></tr>
-        <tr><td class="k">BULMACA</td><td class="a">Tek kabinde</td><td class="b">Her odada 2 istasyon; 2, 3 ve 4 kişilik ortak işler</td></tr>
-        <tr><td class="k">TEHLİKE</td><td class="a">Arıza</td><td class="b">Yangın, su alma, sessizlik</td></tr>
-        <tr><td class="k">GÖREV</td><td class="a">Tek bölüm</td><td class="b">Operasyonlar: Kaçış, Av, Buz Altı</td></tr>
-      </table>
-    </div>
-  </div></div>
-</section>
-
-<section class="slide" id="ops">
-  <div class="kick">02 · OPERASYONLAR</div>
-  <h1>Her operasyon yeni bir harita</h1>
-  <div class="sub">Ana menüden seçilir. Harita, hedef ve açılış sinematiği değişir; ekip, odalar ve işler aynı kalır. Kaçış bitince Av, Av bitince Buz Altı açılır.</div>
-  <div class="content"><div class="opsl">
-    <div class="opcv"><canvas id="opcv" width="960" height="460"></canvas></div>
-    <div class="opside">
-      <div class="tabs"><button data-op="kacis" class="on">1 · Kaçış</button><button data-op="av">2 · Av</button><button data-op="buzalti">3 · Buz Altı</button></div>
-      <div id="opinfo"></div>
-    </div>
-  </div></div>
-</section>
-
-<section class="slide embed" data-embed="gemi.html">
-  <iframe title="6 odalı denizaltı: sistemler ve mekanikler"></iframe>
-</section>
-
-<section class="slide">
-  <div class="kick">04 · İÇERİK</div>
+<section class="slide" id="icerik">
+  <div class="kick">01 · İÇERİK</div>
   <h1>Steam sürümünün içeriği</h1>
-  <div class="sub">Jam sürümündeki bulmacalar korunuyor. Oyun dört oyunculu ekibe, altı odalı bir denizaltıya ve görev tabanlı operasyonlara genişliyor.</div>
-  <div class="content">
-  <div class="road">
-    <div class="ph"><h4>Ekip ve iletişim</h4><p>Dört oyuncu, gemide yalnızca konuşarak koordine olur.</p><ul>
-      <li>Dört oyunculu çevrim içi oynanış</li><li>Mesafeye bağlı sesli iletişim</li><li>Odalar arası konuşma boruları</li><li>Kaptan, ekibi kaptan odasından yönetir</li></ul></div>
-    <div class="ph"><h4>Denizaltı ve istasyonlar</h4><p>Altı oda; her odanın kendine ait görev istasyonları.</p><ul>
-      <li>Kaptan odası <i>· 3D seyir haritası, arıza panosu, otopilot</i></li><li>Radar <i>· sonar ile mayın tespiti</i></li><li>Yatakhane <i>· havalandırma sistemi</i></li><li>Motor ve akü <i>· yakıt hattı, akü, motor ısısı</i></li><li>Torpido <i>· karşı torpido savunması</i></li></ul></div>
-    <div class="ph"><h4>Ortak görevler ve tehlikeler</h4><p>Hatalar gemiye hasar olarak geri döner.</p><ul>
-      <li>İki, üç ve dört kişiyle çözülen ortak bulmacalar</li><li>Sessiz seyir: düşman gemileri sesi dinler</li><li>Hasar sistemi: yangın, su alma, batma</li></ul></div>
-    <div class="ph"><h4>Operasyonlar</h4><p>Her operasyon ayrı bir harita ve hedef sunar.</p><ul>
-      <li>Kaçış <i>· çalınan Amerikan sonarını Sovyet sularına ulaştırmak</i></li><li>Av <i>· düşman uçak gemisini fark edilmeden bulup batırmak</i></li><li>Her operasyon için açılış sinematiği</li></ul></div>
+  <div class="topics">
+    <button data-t="0" class="on"><i>1</i>Ekip ve iletişim</button>
+    <button data-t="1"><i>2</i>Denizaltı ve istasyonlar</button>
+    <button data-t="2"><i>3</i>Ortak görevler ve tehlikeler</button>
+    <button data-t="3"><i>4</i>Operasyonlar</button>
   </div>
-  <div class="jam"><b>JAM SÜRÜMÜNDEN DEVRALINAN</b><span>Sigorta kutusu</span><span>Dümen kabloları</span><span>Oksijen basıncı</span><span>Radyo ve sonar şifresi</span><span>Torpido ateşleme</span><span>El kitabı</span></div>
-</div></section>
+  <div class="content tpanes">
+
+    <div class="tp on">
+      <figure class="vis"><img src="media/coop_kabin.jpg" alt="Jam sürümünde iki oyuncu aynı kabinde"><figcaption>JAM SÜRÜMÜ · İKİ OYUNCU, TEK KABİN</figcaption></figure>
+      <div class="txt">
+        <p class="lead">Jam sürümünde iki oyuncu aynı kabinde, yan yana çalışıyordu. Steam sürümünde dört kişilik ekip birbirini göremeyen altı odaya dağılır. Oyunun zorluğu ve eğlencesi, doğru bilgiyi doğru kişiye zamanında ulaştırmaktan doğar.</p>
+        <dl>
+          <dt>Dört oyunculu çevrim içi oynanış</dt><dd>Arkadaş grupları için dört kişilik ekip. Her oyuncunun gemide kendi görevi ve çalıştığı odalar vardır; kimse boşta kalmaz.</dd>
+          <dt>Kaptan ve mürettebat</dt><dd>Kaptan, kaptan odasından gemiyi sürer, 3D haritayı ve arıza panosunu izler, ekibe emir verir. Mürettebat odalar arasında koşarak arızaları giderir. Her oturumda farklı bir ekip dinamiği ortaya çıkar.</dd>
+          <dt>Mesafeye bağlı sesli iletişim</dt><dd>Aynı odadakiler doğrudan konuşur; ses uzaklıkla azalır, çelik bölmelerde yankılanır. Başka odadaki arkadaşınızı duyamazsınız.</dd>
+          <dt>Konuşma boruları</dt><dd>80'lerin denizaltılarındaki haberleşme sistemi oyuna taşınır. Oyuncu bir boru ağzına geçip hangi odayla konuşacağını seçer. Kaptan odasında her odaya giden ayrı bir boru bulunur.</dd>
+          <dt>Konuşmanın da bir bedeli var</dt><dd>Düşman yakındayken konuşmak gürültü sayılır. Ekip ne zaman konuşup ne zaman susacağına birlikte karar verir.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="tp tp-full">
+      <iframe data-src="gemi.html" title="6 odalı denizaltı: odalar ve istasyonlar"></iframe>
+    </div>
+
+    <div class="tp">
+      <figure class="vis gal">
+        <div class="gimg"><img alt=""></div>
+        <figcaption><span id="galCap"></span><span id="galNo"></span></figcaption>
+        <div class="gth"></div>
+      </figure>
+      <div class="txt">
+        <p class="lead">Jam'de test edilen bulmacalar korunur ve yeni odalarına taşınır. Yanlarına, birden fazla oyuncunun aynı anda çalışmasını gerektiren yeni görevler eklenir. Ekibin her hatası gemiye hasar olarak döner; bu da her operasyonu gergin ve tekrar oynanabilir kılar.</p>
+        <dl>
+          <dt>Jam bulmacaları yeni odalarında</dt><dd>Sigorta kutusu ve dümen kabloları elektrik odasına, oksijen basıncı yatakhaneye, radyo ve sonar şifresi radar odasına, torpido ateşleme torpido odasına taşınır.</dd>
+          <dt>İki kişilik görevler</dt><dd>Oksijen tahliyesinde iki oyuncu iki pompayı aynı anda basılı tutar. Torpido atışında radar odası hedefin karesini söyler, torpido odası nişan alıp ateşler; vuruş ancak iki oda konuşursa olur.</dd>
+          <dt>Üç ve dört kişilik görevler</dt><dd>Dizel motor ısındığında üç oyuncu aynı ritimle pompalara basar. Sessiz seyirde dört kişinin tamamı birlikte hareket eder.</dd>
+          <dt>Sessiz seyir</dt><dd>Düşman gemileri üstümüzden geçerken dinleme alanları haritada görünür. Kaptan "Sessizlik!" der; fanlar ve motor kapanır, herkes yerinde durur. Adım, konuşma, düşen bir eşya bile gürültü göstergesini yükseltir. Fark edilen gemiye derinlik bombası atılır.</dd>
+          <dt>Hasar sistemi</dt><dd>Torpido ya da bomba isabeti bir odada yangın ya da su alma başlatır. Ekip elindeki işi bırakıp hasarı kontrol altına alır; bir oda tamamen yanar ya da suyla dolarsa gemi batar.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="tp tp-ops">
+      <div class="opcv"><canvas id="opcv" width="960" height="460"></canvas></div>
+      <div class="txt">
+        <p class="lead">Her operasyon ayrı bir harita, hedef ve açılış sinematiğiyle gelir. Ekip, odalar ve görevler aynı kalır; değişen, ekibin çalıştığı baskıdır. Operasyonlar sırayla açılır: Kaçış bitince Av, Av bitince Buz Altı.</p>
+        <div class="tabs"><button data-op="kacis" class="on">Kaçış</button><button data-op="av">Av</button><button data-op="buzalti">Buz Altı</button></div>
+        <div id="opinfo"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 <section class="slide">
-  <div class="kick">05 · STEAM ÇIKIŞI</div>
+  <div class="kick">02 · YAYIN PLANI</div>
   <h1>Çıkışa giden yol</h1>
   <div class="sub">Steam sayfası ve ücretsiz demoyla başlayan, en fazla iki aylık geliştirmenin ardından Erken Erişim'le satışa çıkan ve 2027 yazında 1.0 sürümüyle tamamlanan yayın planı.</div>
   <div class="content"><div class="rl">
     <ol class="tl">
       <li><div><b>Steam sayfası ve ücretsiz demo</b><span>Jam sürümü ücretsiz demo olarak yayımlanır; istek listesi toplanmaya başlar</span></div><input class="tr-in" data-tarih="steam_sayfasi" readonly placeholder="—" aria-label="Steam sayfası ve demo tarihi"></li>
-      <li><div><b>Geliştirme</b><span>Steam sürümünün içeriği tamamlanır: dört oyuncu, altı odalı denizaltı, iki operasyon</span></div><input class="tr-in" data-tarih="gelistirme" readonly placeholder="—" aria-label="Geliştirme süresi"></li>
+      <li><div><b>Geliştirme</b><span>Steam sürümünün içeriği tamamlanır: dört oyuncu, altı odalı denizaltı, yeni görevler ve operasyonlar</span></div><input class="tr-in" data-tarih="gelistirme" readonly placeholder="—" aria-label="Geliştirme süresi"></li>
       <li class="big"><div><b>Erken Erişim</b><span>Oyun ücretli olarak satışa sunulur; oyuncu geri bildirimi toplanır</span></div><input class="tr-in" data-tarih="erken_erisim" readonly placeholder="—" aria-label="Erken Erişim çıkış tarihi"></li>
       <li><div><b>Erken Erişim güncellemeleri</b><span>Oyuncu ilgisine göre yeni operasyonlar ve yeni denizaltılar eklenir</span></div><input class="tr-in" data-tarih="ea_sureci" readonly placeholder="—" aria-label="Erken Erişim süreci"></li>
       <li class="big"><div><b>1.0 sürümü</b><span>Erken Erişim sürecinde eklenen içeriklerle tam sürüm</span></div><input class="tr-in" data-tarih="surum_1" readonly placeholder="—" aria-label="1.0 sürümü tarihi"></li>
@@ -221,15 +243,26 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
 <script src="tarihler.js"></script>
 <script src="ops_anim.js"></script>
 <script>
-const OPINFO={kacis:{t:"Operasyon 1 · Kaçış",d:"Jam sürümündeki ilk bölüm. Çalınan Amerikan sonarı Sovyet sularına götürülür.",s:["Çalınan sonarla yola çık","Kanyondan geç: arızaları düzelt, torpidolardan kaç","Sovyet sularına ulaş"]},
- av:{t:"Operasyon 2 · Av",d:"Kaçış bitince açılır. Hedef bir uçak gemisi; sessizlik burada asıl işini yapar.",s:["Amerikan gemilerinin arasından sessizce geç","Uçak gemisi radarda belirir","Radar kareyi söyler, torpido ateşlenir","Tam hızla açık denize kaç, izini kaybettir"]},
- buzalti:{t:"Operasyon 3 · Buz Altı",d:"Arktik'te buzun altındaki Sovyet üssüne gizli bir yük götürülür. Hava ile sessizlik arasında denge kurulur.",s:["Buzun altına gir: yüzeye çıkılamaz, oksijen dolar","Buz açıklığında hava tazele","Amerikan denizaltısı dinliyor: sessizlik, fanlar kapalı","Üsse var, buzu kırıp yüzeye çık"]}};
+const OPINFO={kacis:{t:"Operasyon 1 · Kaçış",d:"Jam sürümündeki bölümün genişletilmiş hâli. Ekip çalınan Amerikan sonarını Sovyet sularına götürür: mayınlı bir kanyondan geçilir, arızalar art arda gelir, Amerikan torpidoları savuşturulur. Oyuncular gemiyi ve odaları bu operasyonda öğrenir.",s:["Çalınan sonarla yola çık","Kanyondan geç: arızaları düzelt, torpidolardan kaç","Sovyet sularına ulaş"]},
+ av:{t:"Operasyon 2 · Av",d:"Kaçış bitince açılır. Hedef bir Amerikan uçak gemisi. Ekip düşman gemilerinin arasından fark edilmeden geçer; sessiz seyir burada asıl sınavını verir. Radar odası hedefin karesini bulur, torpido odası ateşler, ardından gemi tam hızla açık denize kaçar.",s:["Amerikan gemilerinin arasından sessizce geç","Uçak gemisi radarda belirir","Radar kareyi söyler, torpido ateşlenir","Tam hızla açık denize kaç, izini kaybettir"]},
+ buzalti:{t:"Operasyon 3 · Buz Altı",d:"Av bitince açılır. Arktik'te buzun altındaki Sovyet üssüne gizli bir yük götürülür. Buzun altında yüzeye çıkılamaz ve oksijen basıncı sürekli yükselir; üstelik bir Amerikan denizaltısı dinlemededir. Ekip hava ile sessizlik arasında denge kurar.",s:["Buzun altına gir: yüzeye çıkılamaz, oksijen dolar","Buz açıklığında hava tazele","Amerikan denizaltısı dinliyor: sessizlik, fanlar kapalı","Üsse var, buzu kırıp yüzeye çık"]}};
 let op="kacis",opT0=performance.now(),opRaf=null;
 function opRender(){const i=document.getElementById("opinfo"),o=OPINFO[op];i.innerHTML=`<h4>${o.t}</h4><p>${o.d}</p><ol>${o.s.map(s=>`<li>${s}</li>`).join("")}</ol>`;document.querySelectorAll(".tabs button[data-op]").forEach(b=>b.classList.toggle("on",b.dataset.op===op))}
 document.querySelectorAll(".tabs button[data-op]").forEach(b=>b.onclick=()=>{op=b.dataset.op;opT0=performance.now();opRender()});
 function opLoop(n){const cv=document.getElementById("opcv"),x=cv.getContext("2d");const i=OPS[op](x,(n-opT0)/1000);document.querySelectorAll("#opinfo li").forEach((l,j)=>l.classList.toggle("on",j===i));opRaf=requestAnimationFrame(opLoop)}
 opRender();
-new MutationObserver(()=>{const on=document.getElementById("ops").classList.contains("on");if(on&&!opRaf){opT0=performance.now();opRaf=requestAnimationFrame(opLoop)}if(!on&&opRaf){cancelAnimationFrame(opRaf);opRaf=null}}).observe(document.getElementById("ops"),{attributes:true});
+function opSync(){const on=document.getElementById("icerik").classList.contains("on")&&tcur===3;if(on&&!opRaf){opT0=performance.now();opRaf=requestAnimationFrame(opLoop)}if(!on&&opRaf){cancelAnimationFrame(opRaf);opRaf=null}}
+const TB=[...document.querySelectorAll(".topics button")],TP=[...document.querySelectorAll(".tp")];let tcur=0;
+function topic(i){tcur=i;TB.forEach((b,j)=>b.classList.toggle("on",j===i));TP.forEach((p,j)=>p.classList.toggle("on",j===i));const f=TP[i].querySelector("iframe[data-src]");if(f&&!f.src)f.src=f.dataset.src;opSync();galSync();}
+TB.forEach((b,i)=>b.onclick=()=>topic(i));
+const GAL=[["media/kapsam/hd_sigorta.webp","Sigorta kutusu",1],["media/kapsam/hd_kablo.webp","Dümen kabloları",1],["media/kapsam/hd_oksijen.webp","Oksijen basıncı",1],["media/kapsam/hd_frekans.webp","Radyo frekansı",1],["media/kapsam/hd_mors.webp","Mors şifresi",1],["media/kapsam/hd_torpido.webp","Torpido ateşleme",1],["media/torpido_imha.webp","Karşı torpido",0]];
+let gi=0,gT=null;const gimg=document.querySelector(".gimg img"),gth=document.querySelector(".gth");
+gth.innerHTML=GAL.map((g,i)=>`<button title="${g[1]}"><img src="${g[0]}" alt="${g[1]}"></button>`).join("");
+const GB=[...gth.children];
+function gal(i){gi=(i+GAL.length)%GAL.length;const g=GAL[gi];gimg.src=g[0];gimg.alt=g[1];document.getElementById("galCap").innerHTML=g[1].toLocaleUpperCase("tr")+(g[2]?"<b>JAM SÜRÜMÜNDEN</b>":"<b>YENİ</b>");document.getElementById("galNo").textContent=`${gi+1} / ${GAL.length}`;GB.forEach((b,j)=>b.classList.toggle("on",j===gi));}
+GB.forEach((b,i)=>b.onclick=()=>{gal(i);galSync(true)});
+function galSync(reset){const on=document.getElementById("icerik").classList.contains("on")&&tcur===2;if(gT&&(!on||reset)){clearInterval(gT);gT=null}if(on&&!gT)gT=setInterval(()=>gal(gi+1),4000);}
+gal(0);
 </script>
 <script>
 const slides=[...document.querySelectorAll(".slide")];let cur=0;
@@ -239,13 +272,14 @@ function show(i){
   const s=slides[i];
   if(s.dataset.embed){const f=s.querySelector("iframe");if(!f.src)f.src=s.dataset.embed;}
   document.body.classList.toggle("emb",!!s.dataset.embed);
+  if(window.opSync){opSync();galSync();}
   cur=i;document.getElementById("pg").textContent=`${i+1} / ${slides.length}`;
   if(location.hash!=="#"+(i+1))history.replaceState(null,"","#"+(i+1));
 }
 window.show=show;
 document.getElementById("prev").onclick=()=>show(cur-1);
 document.getElementById("next").onclick=()=>show(cur+1);
-function key(k){if(k==="ArrowRight"||k==="PageDown")show(cur+1);else if(k==="ArrowLeft"||k==="PageUp")show(cur-1);}
+function key(k){if(slides[cur].id==="icerik"){if((k==="ArrowRight"||k==="PageDown")&&tcur<3){topic(tcur+1);return}if((k==="ArrowLeft"||k==="PageUp")&&tcur>0){topic(tcur-1);return}}if(k==="ArrowRight"||k==="PageDown")show(cur+1);else if(k==="ArrowLeft"||k==="PageUp")show(cur-1);}
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;key(e.key)});
 addEventListener("message",e=>{if(e.data&&e.data.deckKey)key(e.data.deckKey)});
 addEventListener("hashchange",()=>{const n=parseInt(location.hash.slice(1));if(n&&n-1!==cur)show(n-1)});
