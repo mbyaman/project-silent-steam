@@ -70,18 +70,29 @@ td.b{font-weight:600}
 .vis>img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
 .vis figcaption{display:flex;justify-content:space-between;gap:12px;font:600 12px "Segoe UI";letter-spacing:.16em;color:var(--mut);margin-top:8px}
 .vis figcaption b{color:var(--amb);font-weight:700;margin-left:10px}
-.gview{flex:1;min-height:0;display:flex;gap:10px}
-.gview>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.gview span{font:700 11px "Segoe UI";letter-spacing:.18em;color:var(--mut)}
-.gview span.s{color:var(--teal)}
-.gview img,.gview canvas{width:100%;flex:1;min-height:0;object-fit:contain;object-position:top;border-radius:4px;border:1px solid var(--line);background:#0b0f11}
-.gdesc{font:clamp(13px,1vw,15px)/1.45 "Segoe UI";color:#d9d5cb;margin-top:6px;min-height:2.9em}
-.gsel{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;margin-top:8px}
-.gsel b{font:700 10px "Segoe UI";letter-spacing:.16em;color:var(--mut);padding-top:6px}
-.gsel>div{display:flex;flex-wrap:wrap;gap:5px}
-.gsel button{font:600 clamp(11px,.85vw,13px) "Segoe UI";color:var(--mut);background:var(--pan);border:1px solid var(--line);border-radius:3px;padding:4px 8px;cursor:pointer}
+.ekv canvas{width:100%;max-height:100%;aspect-ratio:16/9;object-fit:contain;border-radius:4px;border:1px solid var(--line);background:#081014}
+.tp-gal{grid-template-columns:1.3fr 1fr}
+.gseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gseg button{display:flex;align-items:baseline;gap:10px;text-align:left;background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:3px;padding:1vh 1vw;cursor:pointer;color:var(--mut)}
+.gseg button b{font:700 clamp(14px,1.1vw,17px) "Segoe UI"}
+.gseg button i{font:700 12px "Segoe UI";font-style:normal;margin-left:auto}
+.gseg button span{display:block;font:clamp(12px,.9vw,14px)/1.35 "Segoe UI";margin-top:2px}
+.gseg button.on{color:var(--tx);background:var(--pan2)}
+.gseg button[data-g="j"].on{border-left-color:var(--amb)}.gseg button[data-g="j"].on b{color:var(--amb)}
+.gseg button[data-g="n"].on{border-left-color:var(--teal)}.gseg button[data-g="n"].on b{color:var(--teal)}
+.gsel{display:flex;flex-wrap:wrap;gap:6px;margin:1.2vh 0}
+.gsel button{font:600 clamp(12px,.9vw,14px) "Segoe UI";color:var(--mut);background:none;border:1px solid var(--line);border-radius:3px;padding:5px 10px;cursor:pointer}
 .gsel button:hover{color:var(--tx)}
-.gsel button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gsel button.on{color:#fff;background:var(--acc);border-color:var(--acc)}
+.gview{flex:1;min-height:0;display:flex;align-items:stretch;gap:12px}
+.gview>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.gview>em{align-self:center;font:700 26px "Segoe UI";font-style:normal;color:var(--mut)}
+.gview span{font:700 11px "Segoe UI";letter-spacing:.16em;color:var(--amb)}
+.gview span.s{color:var(--teal)}
+.gview img,.gview canvas{width:100%;flex:1;min-height:0;object-fit:contain;object-position:center;border-radius:4px;border:1px solid var(--line);background:#0b0f11}
+.gtitle{font:700 clamp(16px,1.3vw,21px) "Segoe UI";margin-top:1.2vh}
+.gtitle small{font:700 11px "Segoe UI";letter-spacing:.16em;color:var(--mut);margin-left:10px}
+.gdesc{font:clamp(13px,1vw,16px)/1.45 "Segoe UI";color:#d9d5cb;margin-top:4px;min-height:2.9em}
 .txt{min-height:0;overflow-y:auto;padding-right:8px}
 .txt .lead{font:clamp(15px,1.2vw,19px)/1.5 "Segoe UI";color:var(--tx);padding-bottom:1.6vh;margin-bottom:.6vh;border-bottom:1px solid var(--line)}
 .txt dt{font:700 clamp(15px,1.15vw,18px) "Segoe UI";color:var(--tx);margin-top:1.3vh;padding-left:14px;position:relative}
@@ -160,7 +171,7 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
   <div class="content tpanes">
 
     <div class="tp on">
-      <figure class="vis"><img src="media/coop_kabin.jpg" alt="Jam sürümünde iki oyuncu aynı kabinde"><figcaption>JAM SÜRÜMÜ · İKİ OYUNCU, TEK KABİN</figcaption></figure>
+      <figure class="vis ekv"><canvas id="ekcv" width="960" height="540" aria-label="Jam kabini ile altı odalı yeni denizaltının boyut karşılaştırması"></canvas></figure>
       <div class="txt">
         <p class="lead">Jam sürümünde iki oyuncu aynı kabinde, yan yana çalışıyordu. Steam sürümünde dört kişilik ekip birbirini göremeyen altı odaya dağılır. Oyunun zorluğu ve eğlencesi, doğru bilgiyi doğru kişiye zamanında ulaştırmaktan doğar.</p>
         <dl>
@@ -177,12 +188,13 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
       <iframe allow="fullscreen" allowfullscreen data-src="gemi.html" title="6 odalı denizaltı: odalar ve istasyonlar"></iframe>
     </div>
 
-    <div class="tp">
+    <div class="tp tp-gal">
       <figure class="vis gal">
+        <div class="gseg"><button data-g="j" class="on"><div><b>Jam'den taşınan</b><span>Jam'de oynanan bulmacalar, yeni odalarında</span></div><i>6</i></button><button data-g="n"><div><b>Yeni istasyonlar</b><span>Steam sürümüyle gelen görevler</span></div><i>11</i></button></div>
+        <div class="gsel" id="gsel"></div>
         <div class="gview" id="gview"></div>
-        <figcaption><span id="galCap"></span><span id="galNo"></span></figcaption>
+        <div class="gtitle" id="gtitle"></div>
         <p class="gdesc" id="gdesc"></p>
-        <div class="gsel"><b>JAM'DEN TAŞINAN</b><div id="gselJ"></div><b>YENİ</b><div id="gselN"></div></div>
       </figure>
       <div class="txt">
         <p class="lead">Jam'de test edilen bulmacalar korunur ve yeni odalarına taşınır. Yanlarına, birden fazla oyuncunun aynı anda çalışmasını gerektiren yeni görevler eklenir. Ekibin her hatası gemiye hasar olarak döner; bu da her operasyonu gergin ve tekrar oynanabilir kılar.</p>
@@ -250,6 +262,7 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
 <script src="tarihler.js"></script>
 <script src="ops_anim.js"></script>
 <script src="gemi_anim.js"></script>
+<script src="ekip_anim.js"></script>
 <script>
 const OPINFO={kacis:{t:"Operasyon 1 · Kaçış",d:"Jam sürümündeki bölümün genişletilmiş hâli. Ekip çalınan Amerikan sonarını Sovyet sularına götürür: mayınlı bir kanyondan geçilir, arızalar art arda gelir, Amerikan torpidoları savuşturulur. Oyuncular gemiyi ve odaları bu operasyonda öğrenir.",s:["Çalınan sonarla yola çık","Kanyondan geç: arızaları düzelt, torpidolardan kaç","Sovyet sularına ulaş"]},
  av:{t:"Operasyon 2 · Av",d:"Kaçış bitince açılır. Hedef bir Amerikan uçak gemisi. Ekip düşman gemilerinin arasından fark edilmeden geçer; sessiz seyir burada asıl sınavını verir. Radar odası hedefin karesini bulur, torpido odası ateşler, ardından gemi tam hızla açık denize kaçar.",s:["Amerikan gemilerinin arasından sessizce geç","Uçak gemisi radarda belirir","Radar kareyi söyler, torpido ateşlenir","Tam hızla açık denize kaç, izini kaybettir"]},
@@ -261,23 +274,28 @@ function opLoop(n){const cv=document.getElementById("opcv"),x=cv.getContext("2d"
 opRender();
 function opSync(){const on=document.getElementById("icerik").classList.contains("on")&&tcur===3;if(on&&!opRaf){opT0=performance.now();opRaf=requestAnimationFrame(opLoop)}if(!on&&opRaf){cancelAnimationFrame(opRaf);opRaf=null}}
 const TB=[...document.querySelectorAll(".topics button")],TP=[...document.querySelectorAll(".tp")];let tcur=0;
-function topic(i){tcur=i;TB.forEach((b,j)=>b.classList.toggle("on",j===i));TP.forEach((p,j)=>p.classList.toggle("on",j===i));const f=TP[i].querySelector("iframe[data-src]");if(f&&!f.src)f.src=f.dataset.src;opSync();galSync();}
+function topic(i){tcur=i;TB.forEach((b,j)=>b.classList.toggle("on",j===i));TP.forEach((p,j)=>p.classList.toggle("on",j===i));const f=TP[i].querySelector("iframe[data-src]");if(f&&!f.src)f.src=f.dataset.src;opSync();galSync();ekSync();}
 TB.forEach((b,i)=>b.onclick=()=>topic(i));
 const GAL=[{"a": "sigorta", "t": "Sigorta kutusu", "r": "ELEKTRİK ODASI", "j": "media/kapsam/hd_sigorta.webp", "d": "Jam'deki sigorta panosu aynen elektrik odasına taşınır. Elektrik kesintisi bir zorunlu eventtir: yaklaşık 4 dakikada bir gemide ışıklar söner."}, {"a": "kablo", "t": "Dümen kabloları", "r": "ELEKTRİK ODASI", "j": "media/kapsam/hd_kablo.webp", "d": "Jam'deki dümen elektriği (kablo bulmacası) aynen elektrik odasına taşınır. Arızada direksiyon kilitlenir."}, {"a": "oksijen", "t": "Oksijen basıncı", "r": "YATAKHANE", "j": "media/kapsam/hd_oksijen.webp", "d": "Jam'deki oksijen basınç istasyonu yatakhaneye taşınır. Basınç kendi kendine sürekli dolar."}, {"a": "radar", "t": "Radyo ve sonar şifresi", "r": "RADAR ODASI", "j": "media/kapsam/hd_frekans.webp", "d": "Jam'deki radyo ve sonar şifresi aynen radar odasına taşınır. Radar düşman gemilerinin yerini gösterir; açmak için önce Amerikan sonarının şifresi çözülür."}, {"a": "atesh", "t": "Torpido ateşleme", "r": "TORPİDO ODASI", "j": "media/kapsam/hd_torpido.webp", "d": "Radar odası düşmanın yerini görür ama nişangâhı yoktur. Torpido odasının nişangâhı vardır ama düşmanı göremez. Vuruş ancak iki oda konuşursa olur."}, {"a": "karsi", "t": "Karşı torpido", "r": "TORPİDO ODASI", "j": "media/torpido_imha.webp", "d": "Bize atılan torpidolar radarda kırmızı görünür. Torpido odasındaki joystick ile güdümlü karşı torpido atılır."}, {"a": "harita", "t": "3D seyir haritası", "r": "KAPTAN ODASI", "j": null, "d": "Kaptan odasındaki masada denizin 3D modeli durur. Sonar her dalga attığında harita aydınlanır."}, {"a": "pano", "t": "Arıza panosu", "r": "KAPTAN ODASI", "j": null, "d": "Her odanın panoda bir lambası vardır. Bir odada arıza çıkınca o odanın lambası kırmızı yanıp söner."}, {"a": "otopilot", "t": "Otopilot", "r": "KAPTAN ODASI", "j": null, "d": "Gelişmiş bir otopilot gemiyi kısa süre için doğru yöne kendisi götürür. Böylece kaptan da arada başka işlere katılabilir."}, {"a": "boru", "t": "Konuşma boruları", "r": "KAPTAN ODASI", "j": null, "d": "İki çeşit ses vardır. 80'lerin denizaltılarındaki haberleşmeyi oynanabilir biçimde yansıtır."}, {"a": "mayin", "t": "Sonar ile mayın tespiti", "r": "RADAR ODASI", "j": null, "d": "Radar odasında sonar da vardır. Sonarcı yol üzerindeki mayınları bulup işaretler."}, {"a": "fan", "t": "Havalandırma fanları", "r": "YATAKHANE", "j": null, "d": "Yatakhanedeki fanlar gemiye hava verir ama gürültü yapar. Açık kalırsa sessizliği bozar, kapalı kalırsa oksijen tehlikeye girer."}, {"a": "yakit", "t": "Yakıt hattı", "r": "MOTOR VE AKÜ", "j": null, "d": "Gemi hareket etmek için yakıt kullanır. Motor durursa gemi de durur."}, {"a": "aku", "t": "Akü", "r": "MOTOR VE AKÜ", "j": null, "d": "Akü bozulursa motor hızının yarısını kaybeder."}, {"a": "isinma", "t": "Dizel motor ısısı", "r": "MOTOR VE AKÜ", "j": null, "d": "Motor çalıştıkça ısınır. Blok kızarır, buhar tüsler, ibre sarıdan kırmızıya geçer."}, {"a": "sessizlik", "t": "Sessiz seyir", "r": "GEMİ GENELİ", "j": null, "d": "Yolda bazı düşman gemileri tam üstümüzden geçer. Geminin dinleme alanı 3D haritada turuncu görünür. Gemideki her ses sayılır."}, {"a": "hasar", "t": "Yangın, su alma, batma", "r": "GEMİ GENELİ", "j": null, "d": "Bunlar bulmaca değildir; ekibin hatalarının cezası olarak çıkan, herkesin yapabileceği küçük işlerdir."}];
-let gi=0,gT=null,gRaf=null,gCtx=null,gT0=0;const gview=document.getElementById("gview");
-const gbtn=GAL.map((g,i)=>{const b=document.createElement("button");b.textContent=g.t;b.onclick=()=>{gal(i);galSync(true)};document.getElementById(g.j?"gselJ":"gselN").appendChild(b);return b});
-function gal(i){gi=(i+GAL.length)%GAL.length;const g=GAL[gi];
- gview.innerHTML=g.j?`<div><span>JAM SÜRÜMÜ</span><img src="${g.j}" alt="${g.t}, jam sürümü"></div><div><span class="s">STEAM SÜRÜMÜ · ${g.r}</span><canvas width="480" height="270"></canvas></div>`:`<div><span class="s">YENİ · ${g.r}</span><canvas width="480" height="270"></canvas></div>`;
+let gi=0,gT=null,gRaf=null,gCtx=null,gT0=0,gg="j";const gview=document.getElementById("gview"),gsel=document.getElementById("gsel");
+const GSEG=[...document.querySelectorAll(".gseg button")];
+GSEG.forEach(b=>b.onclick=()=>{gal(GAL.findIndex(g=>!!g.j===(b.dataset.g==="j")));galSync(true)});
+function gal(i){gi=(i+GAL.length)%GAL.length;const g=GAL[gi],grp=g.j?"j":"n";
+ if(grp!==gg||!gsel.children.length){gg=grp;GSEG.forEach(b=>b.classList.toggle("on",b.dataset.g===gg));
+  gsel.innerHTML="";GAL.forEach((q,j)=>{if(!!q.j!==(gg==="j"))return;const b=document.createElement("button");b.textContent=q.t;b.dataset.i=j;b.onclick=()=>{gal(j);galSync(true)};gsel.appendChild(b)});}
+ [...gsel.children].forEach(b=>b.classList.toggle("on",+b.dataset.i===gi));
+ gview.innerHTML=g.j?`<div><span>ÖNCE · JAM SÜRÜMÜ</span><img src="${g.j}" alt="${g.t}, jam sürümü"></div><em>→</em><div><span class="s">SONRA · STEAM SÜRÜMÜ</span><canvas width="480" height="270"></canvas></div>`:`<div><span class="s">STEAM SÜRÜMÜ</span><canvas width="480" height="270"></canvas></div>`;
  gCtx=gview.querySelector("canvas").getContext("2d");gT0=performance.now();
- document.getElementById("galCap").innerHTML=g.t.toLocaleUpperCase("tr")+(g.j?"<b>JAM'DEN, YENİ ODASINDA</b>":"<b>YENİ</b>");
- document.getElementById("galNo").textContent=`${gi+1} / ${GAL.length}`;
- document.getElementById("gdesc").textContent=g.d;
- gbtn.forEach((b,j)=>b.classList.toggle("on",j===gi));}
+ document.getElementById("gtitle").innerHTML=`${g.t}<small>${g.r}</small>`;
+ document.getElementById("gdesc").textContent=g.d;}
 function gLoop(n){ANIM[GAL[gi].a](gCtx,(n-gT0)/1000);gRaf=requestAnimationFrame(gLoop)}
 function galSync(reset){const on=document.getElementById("icerik").classList.contains("on")&&tcur===2;
  if(gT&&(!on||reset)){clearInterval(gT);gT=null}if(on&&!gT)gT=setInterval(()=>gal(gi+1),8000);
  if(on&&!gRaf)gRaf=requestAnimationFrame(gLoop);if(!on&&gRaf){cancelAnimationFrame(gRaf);gRaf=null}}
 gal(0);
+let ekRaf=null,ekT0=0;const ekx=document.getElementById("ekcv").getContext("2d");
+function ekLoop(n){EKIP(ekx,(n-ekT0)/1000);ekRaf=requestAnimationFrame(ekLoop)}
+function ekSync(){const on=document.getElementById("icerik").classList.contains("on")&&tcur===0;if(on&&!ekRaf){ekT0=performance.now();ekRaf=requestAnimationFrame(ekLoop)}if(!on&&ekRaf){cancelAnimationFrame(ekRaf);ekRaf=null}}
 
 </script>
 <script>
@@ -288,7 +306,7 @@ function show(i){
   const s=slides[i];
   if(s.dataset.embed){const f=s.querySelector("iframe");if(!f.src)f.src=s.dataset.embed;}
   document.body.classList.toggle("emb",!!s.dataset.embed);
-  if(window.opSync){opSync();galSync();}
+  if(window.opSync){opSync();galSync();ekSync();}
   cur=i;document.getElementById("pg").textContent=`${i+1} / ${slides.length}`;
   if(location.hash!=="#"+(i+1))history.replaceState(null,"","#"+(i+1));
 }
