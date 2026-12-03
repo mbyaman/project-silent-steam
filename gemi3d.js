@@ -406,6 +406,7 @@ function highlight(id) {
   hi.forEach(h => h.m.material = h.orig); hi = [];
   (TAGS[id] || []).forEach(o => o.traverse(m => { if (m.isMesh && m.material && m.material.isMeshStandardMaterial) { const c = m.material.clone(); c.emissive = new THREE.Color(0xffa040); hi.push({ m, orig: m.material, c }); m.material = c; } }));
 }
+export function zoom(f) { const t = controls.target.clone(), d = camera.position.clone().sub(t), n = THREE.MathUtils.clamp(d.length() * f, controls.minDistance, controls.maxDistance); fly(t.clone().add(d.setLength(n)), t, .35); }
 export function home() { fly(HOME.pos.clone(), HOME.tgt.clone()); highlight(null); current = null; ring.visible = false; }
 
 let first = true;
