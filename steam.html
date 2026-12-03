@@ -54,13 +54,17 @@ td.b{font-weight:600}
 .embed{padding:0}
 .embed iframe{border:0;width:100%;height:100%;background:var(--bg)}
 /* yol haritası */
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:100%;max-height:56vh}
-.ph{background:var(--pan);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:4px;padding:2.4vh 1.6vw;display:flex;flex-direction:column}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:100%;max-height:64vh}
+.ph{background:var(--pan);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:4px;padding:2.4vh 1.6vw;display:flex;flex-direction:column;min-height:0}
 .ph .no{font:700 12px "Segoe UI";letter-spacing:.2em;color:var(--mut)}
 .ph h4{font:700 clamp(20px,1.9vw,30px) "Segoe UI";margin:.8vh 0 1vh}
-.ph ul{list-style:none;font:clamp(14px,1.2vw,18px)/1.6 "Segoe UI";color:#d9d5cb}
-.ph li::before{content:"— ";color:var(--mut)}
-.ph .out{margin-top:auto;padding-top:1.4vh;border-top:1px solid var(--line);font:600 clamp(13px,1.15vw,17px) "Segoe UI";color:var(--teal)}
+.ph .g{font:700 11px "Segoe UI";letter-spacing:.18em;color:var(--mut);margin:1.4vh 0 .5vh}
+.ph .g.n{color:var(--teal)}
+.ph ul{list-style:none;font:clamp(13px,1.08vw,17px)/1.5 "Segoe UI";color:#d9d5cb}
+.ph ul.old{color:var(--mut)}
+.ph li{padding-left:14px;position:relative}
+.ph li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--line)}
+.ph ul.new li::before{background:var(--teal)}
 /* tarihler (boş bırakılır, ekip doldurur) */
 .tr-in{font:600 clamp(13px,1.1vw,16px) "Segoe UI";color:var(--amb);background:transparent;border:1px solid transparent;border-radius:3px;padding:2px 6px;margin-left:-6px;width:100%;outline:none}
 .tr-in::placeholder{color:#5d666c}
@@ -86,10 +90,6 @@ body.edit .tl .tr-in{border:1px solid var(--amb)}
 .sp .k{font:700 12px "Segoe UI";letter-spacing:.22em;color:var(--mut)}
 .sp .tr-in{font:700 clamp(22px,2vw,34px) "Segoe UI";text-align:center;color:var(--amb)}
 .sp .sd{display:flex;flex-direction:column;gap:.8vh;width:100%;padding-top:2vh;border-top:1px solid var(--line)}
-.fork{display:flex;gap:10px;margin-top:8px}
-.fork em{flex:1;font:normal clamp(12px,1vw,15px)/1.35 "Segoe UI";color:var(--tx);background:var(--pan);border:1px solid var(--line);border-radius:3px;padding:6px 10px}
-.fork strong{display:block;font:700 11px "Segoe UI";letter-spacing:.18em;margin-bottom:2px}
-.fork .ok{color:var(--teal)}.fork .no{color:var(--amb)}
 body.edit .tr-in{border-color:var(--amb);background:rgba(224,163,58,.08)}
 #ed{position:fixed;left:18px;bottom:14px;z-index:6;display:flex;gap:8px;align-items:center;font:600 12px "Segoe UI";letter-spacing:.12em;color:var(--mut)}
 #ed button{font:600 12px "Segoe UI";letter-spacing:.12em;background:var(--pan);color:var(--tx);border:1px solid var(--line);padding:7px 12px;border-radius:3px;cursor:pointer;opacity:.55}
@@ -164,28 +164,32 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
 
 <section class="slide">
   <div class="kick">04 · YOL HARİTASI</div>
-  <h1>En fazla 2 ayda dört aşama</h1>
-  <div class="sub">Jam oyunu bu dört aşamada Steam sürümüne dönüşür. Her aşamanın sonunda oynanabilir bir sürüm; dördüncü aşamanın sonu Erken Erişim çıkışıdır.</div>
+  <h1>Dört aşama, en fazla 2 ay</h1>
+  <div class="sub">Jam'deki bulmacalar korunur; oyun yeni odalar, istasyonlar ve operasyonlarla genişler. Son aşamanın sonunda Erken Erişim.</div>
   <div class="content"><div class="road">
-    <div class="ph"><div class="no">AŞAMA 1</div><h4>Temel</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama1" readonly placeholder="—" aria-label="Aşama 1 hedef tarihi"></div><ul><li>4 oyuncu</li><li>Yakın ses ve borular</li><li>6 odalı gemi</li></ul><div class="out">4 kişi gemide konuşur</div></div>
-    <div class="ph"><div class="no">AŞAMA 2</div><h4>Odalar</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama2" readonly placeholder="—" aria-label="Aşama 2 hedef tarihi"></div><ul><li>Oda istasyonları</li><li>Arıza panosu, otopilot</li><li>Yangın, su, batma</li></ul><div class="out">Her oda çalışır</div></div>
-    <div class="ph"><div class="no">AŞAMA 3</div><h4>Ekip</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama3" readonly placeholder="—" aria-label="Aşama 3 hedef tarihi"></div><ul><li>2 · 3 · 4 kişilik işler</li><li>Sessizlik</li><li>Kaçış ve Av, sinematikler</li></ul><div class="out">İki operasyon hazır</div></div>
-    <div class="ph"><div class="no">AŞAMA 4</div><h4>Erken Erişim</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama4" readonly placeholder="—" aria-label="Aşama 4 hedef tarihi"></div><ul><li>Cila ve test</li><li>Erken Erişim sürümü</li></ul><div class="out">Steam'de satışta</div></div>
+    <div class="ph"><div class="no">AŞAMA 1</div><h4>Temel</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama1" readonly placeholder="—" aria-label="Aşama 1 hedef tarihi"></div>
+      <div class="g n">YENİ</div><ul class="new"><li>4 oyuncu</li><li>Yakın ses</li><li>Konuşma boruları</li><li>6 odalı denizaltı</li></ul>
+      <div class="g">JAM'DEN, YENİ ODALARA</div><ul class="old"><li>Sigorta kutusu</li><li>Dümen kabloları</li><li>Oksijen basıncı</li><li>Radyo ve sonar şifresi</li><li>Torpido, el kitabı</li></ul></div>
+    <div class="ph"><div class="no">AŞAMA 2</div><h4>Odalar</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama2" readonly placeholder="—" aria-label="Aşama 2 hedef tarihi"></div>
+      <div class="g n">YENİ İSTASYONLAR</div><ul class="new"><li>Kaptan: 3D harita, arıza panosu, otopilot</li><li>Radar: mayın işaretleme</li><li>Yatakhane: havalandırma fanları</li><li>Motor: yakıt hattı, akü, dizel ısısı</li><li>Torpido: karşı torpido</li><li>Yangın, su alma, batma</li></ul></div>
+    <div class="ph"><div class="no">AŞAMA 3</div><h4>Ekip</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama3" readonly placeholder="—" aria-label="Aşama 3 hedef tarihi"></div>
+      <div class="g n">YENİ</div><ul class="new"><li>2, 3 ve 4 kişilik ortak işler</li><li>Sessizlik ve düşman dinlemesi</li><li>Operasyon 1: Kaçış</li><li>Operasyon 2: Av</li><li>Açılış sinematikleri</li></ul></div>
+    <div class="ph"><div class="no">AŞAMA 4</div><h4>Erken Erişim</h4><div class="dt">HEDEF<input class="tr-in" data-tarih="asama4" readonly placeholder="—" aria-label="Aşama 4 hedef tarihi"></div>
+      <div class="g n">ÇIKIŞ</div><ul class="new"><li>Cila ve test</li><li>Performans</li><li>Steam'de Erken Erişim sürümü</li></ul></div>
   </div>
 </div></section>
 
 <section class="slide">
   <div class="kick">05 · STEAM ÇIKIŞI</div>
   <h1>Çıkışa giden yol</h1>
-  <div class="sub">Önce Steam sayfası ve ücretsiz demo, ardından en fazla 2 aylık geliştirme ve ücretli Erken Erişim. 1.0 sürümüyle proje 2027 yazında tamamlanır.</div>
+  <div class="sub">Steam sayfası ve demo, en fazla 2 ay geliştirme, ardından ücretli Erken Erişim. 1.0 sürümü 2027 yazında.</div>
   <div class="content"><div class="rl">
     <ol class="tl">
-      <li><div><b>Steam sayfası ve demo</b><span>Sayfa en erken sürede açılır; jam'deki oyun ücretsiz demo olarak yayınlanır, istek listesi toplanmaya başlar</span></div><input class="tr-in" data-tarih="steam_sayfasi" readonly placeholder="—" aria-label="Steam sayfası ve demo tarihi"></li>
-      <li><div><b>Geliştirme</b><span>Dört aşama: temel, odalar, ekip, cila · 4 oyuncu, 6 oda, operasyonlar</span></div><input class="tr-in" data-tarih="gelistirme" readonly placeholder="—" aria-label="Geliştirme süresi"></li>
-      <li class="big"><div><b>Erken Erişim çıkışı</b><span>Geliştirme biter bitmez oyun Erken Erişim adıyla ücretli satışa açılır</span></div><input class="tr-in" data-tarih="erken_erisim" readonly placeholder="—" aria-label="Erken Erişim çıkış tarihi"></li>
-      <li><div><b>Erken Erişim süreci</b><span>Oyuncu geri bildirimiyle düzeltmeler; sonraki adımı oyuncuların ilgisi belirler</span>
-        <div class="fork"><em><strong class="ok">BEĞENİLİRSE</strong>Yeni senaryolar ve yeni gemiler eklenir</em><em><strong class="no">TUTMAZSA</strong>Oyun kendine yeten bir hale getirilir</em></div></div><input class="tr-in" data-tarih="ea_sureci" readonly placeholder="—" aria-label="Erken Erişim süreci"></li>
-      <li class="big"><div><b>1.0 sürümü</b><span>Tam sürüm çıkar, proje tamamlanır</span></div><input class="tr-in" data-tarih="surum_1" readonly placeholder="—" aria-label="1.0 sürümü tarihi"></li>
+      <li><div><b>Steam sayfası ve demo</b><span>Sayfa açılır, jam oyunu ücretsiz demo olarak yayınlanır</span></div><input class="tr-in" data-tarih="steam_sayfasi" readonly placeholder="—" aria-label="Steam sayfası ve demo tarihi"></li>
+      <li><div><b>Geliştirme</b><span>4 oyuncu, 6 oda, yeni istasyonlar, Kaçış ve Av</span></div><input class="tr-in" data-tarih="gelistirme" readonly placeholder="—" aria-label="Geliştirme süresi"></li>
+      <li class="big"><div><b>Erken Erişim çıkışı</b><span>Ücretli satış ve oyuncu geri bildirimi başlar</span></div><input class="tr-in" data-tarih="erken_erisim" readonly placeholder="—" aria-label="Erken Erişim çıkış tarihi"></li>
+      <li><div><b>Erken Erişim güncellemeleri</b><span>Yeni senaryolar, yeni denizaltılar, düzenli güncellemeler</span></div><input class="tr-in" data-tarih="ea_sureci" readonly placeholder="—" aria-label="Erken Erişim süreci"></li>
+      <li class="big"><div><b>1.0 sürümü</b><span>Erken Erişim içerikleriyle tam sürüm</span></div><input class="tr-in" data-tarih="surum_1" readonly placeholder="—" aria-label="1.0 sürümü tarihi"></li>
     </ol>
     <div class="sp"><div class="slogo"><i aria-hidden="true"></i>STEAM</div><img src="media/kapsam/ikon.png" alt="Project Silent ikonu"><div class="gn">PROJECT SILENT</div>
       <div class="sd"><div class="k">ERKEN ERİŞİM</div><input class="tr-in" data-tarih="erken_erisim" readonly placeholder="—" aria-label="Erken Erişim çıkış tarihi (büyük)"></div>
