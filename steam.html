@@ -70,6 +70,9 @@ td.b{font-weight:600}
 .vis>img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
 .vis figcaption{display:flex;justify-content:space-between;gap:12px;font:600 12px "Segoe UI";letter-spacing:.16em;color:var(--mut);margin-top:8px}
 .vis figcaption b{color:var(--amb);font-weight:700;margin-left:10px}
+.ekv{position:relative}
+#ekPlay{position:absolute;right:10px;top:10px;z-index:2;font:600 13px "Segoe UI";color:var(--tx);background:rgba(14,17,19,.85);border:1px solid var(--line);border-radius:3px;padding:6px 12px;cursor:pointer}
+#ekPlay:hover{border-color:var(--acc)}
 .ekv canvas{width:100%;max-height:100%;aspect-ratio:16/9;object-fit:contain;border-radius:4px;border:1px solid var(--line);background:#081014}
 .tp-gal{grid-template-columns:1.3fr 1fr}
 .gseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -171,7 +174,7 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
   <div class="content tpanes">
 
     <div class="tp on">
-      <figure class="vis ekv"><canvas id="ekcv" width="960" height="540" aria-label="Jam kabini ile altı odalı yeni denizaltının boyut karşılaştırması"></canvas></figure>
+      <figure class="vis ekv"><button id="ekPlay" title="Durdur / oynat (boşluk)">❚❚ Durdur</button><canvas id="ekcv" width="960" height="540" aria-label="Jam kabini ile altı odalı yeni denizaltının boyut karşılaştırması"></canvas></figure>
       <div class="txt">
         <p class="lead">Jam sürümünde iki oyuncu aynı kabinde, yan yana çalışıyordu. Steam sürümünde dört kişilik ekip birbirini göremeyen altı odaya dağılır. Oyunun zorluğu ve eğlencesi, doğru bilgiyi doğru kişiye zamanında ulaştırmaktan doğar.</p>
         <dl>
@@ -293,9 +296,15 @@ function galSync(reset){const on=document.getElementById("icerik").classList.con
  if(gT&&(!on||reset)){clearInterval(gT);gT=null}if(on&&!gT)gT=setInterval(()=>gal(gi+1),8000);
  if(on&&!gRaf)gRaf=requestAnimationFrame(gLoop);if(!on&&gRaf){cancelAnimationFrame(gRaf);gRaf=null}}
 gal(0);
-let ekRaf=null,ekT0=0;const ekx=document.getElementById("ekcv").getContext("2d");
-function ekLoop(n){EKIP(ekx,(n-ekT0)/1000);ekRaf=requestAnimationFrame(ekLoop)}
-function ekSync(){const on=document.getElementById("icerik").classList.contains("on")&&tcur===0;if(on&&!ekRaf){ekT0=performance.now();ekRaf=requestAnimationFrame(ekLoop)}if(!on&&ekRaf){cancelAnimationFrame(ekRaf);ekRaf=null}}
+let ekRaf=null,ekT=0,ekLast=0,ekPlay=true;const ekc=document.getElementById("ekcv"),ekx=ekc.getContext("2d"),ekBtn=document.getElementById("ekPlay"),ES=window.EKIP_STEPS;
+function ekLoop(n){if(ekPlay)ekT+=(n-ekLast)/1000;ekLast=n;EKIP(ekx,ekT);ekRaf=requestAnimationFrame(ekLoop)}
+function ekSync(){const on=document.getElementById("icerik").classList.contains("on")&&tcur===0;if(on&&!ekRaf){ekT=0;ekLast=performance.now();ekRaf=requestAnimationFrame(ekLoop)}if(!on&&ekRaf){cancelAnimationFrame(ekRaf);ekRaf=null}}
+function ekToggle(v){ekPlay=v===undefined?!ekPlay:v;ekBtn.textContent=ekPlay?"❚❚ Durdur":"▶ Oynat";}
+ekBtn.onclick=e=>{e.stopPropagation();ekToggle()};
+function ekPos(e){const r=ekc.getBoundingClientRect();return[(e.clientX-r.left)*ES.W/r.width,(e.clientY-r.top)*ES.H/r.height]}
+ekc.addEventListener("click",e=>{const[px,py]=ekPos(e);if(py>ES.H-ES.barH){const j=Math.max(0,Math.min(ES.n-1,Math.floor((px-20)/((ES.W-40)/ES.n))));ekT=ekPlay?ES.start[j]+.01:ES.still[j];}else ekToggle();});
+ekc.addEventListener("mousemove",e=>{ekc.style.cursor="pointer"});
+addEventListener("keydown",e=>{if(e.key===" "&&slides[cur].id==="icerik"&&tcur===0&&!(e.target.closest&&e.target.closest("input,textarea,button"))){e.preventDefault();ekToggle()}});
 
 </script>
 <script>

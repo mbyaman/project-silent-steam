@@ -12,20 +12,33 @@ function man(x, a, b, c, lab, al = 1) {
   if (lab) T(x, lab, a, b + 30, { s: 12, c: COL.tx, w: 600 }); x.globalAlpha = 1;
 }
 // aşamalar: jam · gemi büyür · odalar · ekip · yakın ses · boru · bekle
+const STEP_OF = i => i === 0 ? 0 : i <= 2 ? 1 : i === 3 ? 2 : i === 4 ? 3 : 4;
+window.EKIP_STEPS = { n: 5, start: [0, 3, 7.6, 10.2, 13.2], still: [2.8, 7.5, 10, 12.4, 15.8], of: t => STEP_OF(ph(t).i), barH: 40, W: 960, H: 540 };
 const D = [3, 2.4, 2.2, 2.6, 3, 3.2, 2];
 function ph(t) { const tot = D.reduce((p, q) => p + q, 0); let u = t % tot; for (let i = 0; i < D.length; i++) { if (u < D[i]) return { i, k: u / D[i], u: t % tot }; u -= D[i]; } return { i: D.length - 1, k: 1, u: 0 }; }
 const RW = 132, X0 = 72, HY = 300, HH = 132;            // oda genişliği, gövde sol kenarı, gövde üstü, gövde yüksekliği
 const ROOMS = ["MOTOR · AKÜ", "TORPİDO", "ELEKTRİK", "YATAKHANE", "RADAR", "KAPTAN"];
 const rx = i => X0 + RW * i + RW / 2;                     // oda merkezi
-function hull(x, w) {
-  // kıç yuvarlak, burun sivri, üstte kule
-  x.beginPath(); x.moveTo(X0 + 30, HY); x.lineTo(X0 + w, HY); x.quadraticCurveTo(X0 + w + 70, HY + HH / 2, X0 + w, HY + HH);
-  x.lineTo(X0 + 30, HY + HH); x.quadraticCurveTo(X0 - 26, HY + HH / 2, X0 + 30, HY); x.closePath();
-  x.fillStyle = COL.hull; x.fill(); x.strokeStyle = "#3d4b54"; x.lineWidth = 3; x.stroke();
+// denizaltı silueti: L–R düz gövde, solda daralan kıç + pervane + dümen, sağda yuvarlak burun, üstte kule
+function subShape(x, L, R0, T, B, o = {}) {
+  const h = B - T, m = (T + B) / 2, bow = h * .5, st = Math.min(56, h * .45), fill = o.fill || COL.hull, line = o.line || "#3d4b54";
+  // dümen ve pervane
+  x.fillStyle = line; x.beginPath(); x.moveTo(L - st + 6, m - h * .1); x.lineTo(L - st - 10, m - h * .42); x.lineTo(L - st + 22, m - h * .14); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(L - st + 6, m + h * .1); x.lineTo(L - st - 10, m + h * .42); x.lineTo(L - st + 22, m + h * .14); x.closePath(); x.fill();
+  x.beginPath(); x.ellipse(L - st - 6, m, 4, h * .2, 0, 0, TAU); x.fill();
+  // kule ve periskop
+  if (o.tower) { const tw = o.tower.w, th = o.tower.h, tx = o.tower.x;
+    L0(x, [[tx + tw * .62, T - th + 2], [tx + tw * .62, T - th - th * .7], [tx + tw * .62 + 12, T - th - th * .7]], line, 3);
+    x.beginPath(); x.moveTo(tx, T + 2); x.lineTo(tx + tw * .12, T - th); x.lineTo(tx + tw, T - th); x.lineTo(tx + tw, T + 2); x.closePath(); x.fillStyle = fill; x.fill(); x.strokeStyle = line; x.lineWidth = 3; x.stroke(); }
+  // gövde
+  x.beginPath(); x.moveTo(L, T); x.lineTo(R0, T); x.bezierCurveTo(R0 + bow, T, R0 + bow, B, R0, B); x.lineTo(L, B);
+  x.quadraticCurveTo(L - st * .55, B, L - st, m + h * .12); x.lineTo(L - st, m - h * .12); x.quadraticCurveTo(L - st * .55, T, L, T); x.closePath();
+  x.fillStyle = fill; x.fill(); x.strokeStyle = line; x.lineWidth = 3; x.stroke();
 }
+function L0(x, pts, st, lw) { x.beginPath(); pts.forEach((q, i) => i ? x.lineTo(...q) : x.moveTo(...q)); x.strokeStyle = st; x.lineWidth = lw; x.stroke(); }
 function steps(x, i) {
   const L = ["Jam: tek kabin", "Yeni gemi: 6 oda", "4 kişilik ekip", "Yakın ses", "Konuşma boruları"], w = (W - 40) / L.length;
-  const on = i < 2 ? 0 : i < 3 ? 1 : i < 4 ? 2 : i < 5 ? 3 : 4;
+  const on = STEP_OF(i);
   R(x, 0, H - 40, W, 40, "rgba(0,0,0,.35)");
   L.forEach((l, j) => { const a = 20 + w * j; C(x, a + 14, H - 20, 10, j === on ? COL.acc : j < on ? "#2f4a3a" : "#1f272d", j === on ? "#fff" : null, 1.5);
     T(x, "" + (j + 1), a + 14, H - 19.5, { s: 11, c: j === on ? "#fff" : COL.mut, w: 700 });
@@ -37,11 +50,13 @@ window.EKIP = function (x, t) {
   x.strokeStyle = "rgba(90,160,180,.06)"; x.lineWidth = 1; for (let a = 0; a < W; a += 40) { x.beginPath(); x.moveTo(a, 0); x.lineTo(a, H - 40); x.stroke(); }
 
   // --- jam kabini (her zaman üstte, aynı ölçekte) ---
-  const JX = X0, JY = 70, cab = i === 0 ? ease(clamp(k * 2.5)) : 1;
-  x.globalAlpha = cab; R(x, JX, JY, RW, HH, COL.room, COL.amb, 2.5, 10);
-  T(x, "JAM SÜRÜMÜ", JX + RW + 26, JY + 30, { s: 13, a: "left", c: COL.amb, w: 700 });
-  T(x, "Tek kabin · 2 oyuncu", JX + RW + 26, JY + 56, { s: 22, a: "left", w: 700 });
-  T(x, "İki oyuncu yan yana, aynı odada çalışır", JX + RW + 26, JY + 84, { s: 14, a: "left", c: COL.mut, w: 500 });
+  const JX = X0, JY = 70, TX = X0 + RW + 100, cab = i === 0 ? ease(clamp(k * 2.5)) : 1;
+  x.globalAlpha = cab;
+  subShape(x, JX, JX + RW, JY, JY + HH, { line: "#8a6a2c", tower: { x: JX + RW * .3, w: 62, h: 24 } });
+  R(x, JX + 8, JY + 12, RW - 16, HH - 24, COL.room, COL.amb, 2, 6);
+  T(x, "JAM SÜRÜMÜ", TX, JY + 30, { s: 13, a: "left", c: COL.amb, w: 700 });
+  T(x, "Tek kabinli denizaltı · 2 oyuncu", TX, JY + 56, { s: 22, a: "left", w: 700 });
+  T(x, "İki oyuncu yan yana, aynı odada çalışır", TX, JY + 84, { s: 14, a: "left", c: COL.mut, w: 500 });
   const wob = Math.sin(u * 2.2) * 14;
   man(x, JX + 44 + wob, JY + 74, COL.ok); man(x, JX + 92 - wob * .6, JY + 74, COL.amb); x.globalAlpha = 1;
 
@@ -53,11 +68,10 @@ window.EKIP = function (x, t) {
     // ölçü oku: jam kabini = bir oda
     x.setLineDash([5, 6]); x.strokeStyle = "rgba(232,168,56,.5)"; x.lineWidth = 1.5;
     x.beginPath(); x.moveTo(JX, JY + HH); x.lineTo(JX, HY); x.moveTo(JX + RW, JY + HH); x.lineTo(JX + RW, HY); x.stroke(); x.setLineDash([]);
-    hull(x, gw);
-    // kule
-    if (gw > RW * 4.6) { const s = clamp((gw - RW * 4.6) / (RW * 1.4)); R(x, rx(4) - 40, HY - 38 * s, 104, 38 * s + 4, COL.hull, "#3d4b54", 3, 6); }
-    T(x, "STEAM SÜRÜMÜ", X0 + RW + 26, HY - 60, { s: 13, a: "left", c: COL.teal, w: 700 });
-    T(x, i >= 3 ? "Altı odalı denizaltı · 4 oyuncu" : "Altı odalı denizaltı", X0 + RW + 26, HY - 34, { s: 22, a: "left", w: 700 });
+    const ts = clamp((gw - RW * 4.6) / (RW * 1.4));
+    subShape(x, X0, X0 + gw, HY, HY + HH, ts > 0 ? { tower: { x: rx(4) - 20, w: 110, h: 36 * ts } } : {});
+    T(x, "STEAM SÜRÜMÜ", TX, HY - 80, { s: 13, a: "left", c: COL.teal, w: 700 });
+    T(x, i >= 3 ? "Altı odalı denizaltı · 4 oyuncu" : "Altı odalı denizaltı", TX, HY - 54, { s: 22, a: "left", w: 700 });
     x.globalAlpha = 1;
   }
   // --- odalar ---
@@ -68,7 +82,7 @@ window.EKIP = function (x, t) {
       R(x, a, HY + 12, RW - 16, HH - 24, COL.room, COL.line, 2, 6);
       T(x, ROOMS[r], rx(r), HY + HH + 20, { s: 12, c: r === 5 ? COL.acc : COL.mut, w: 700 });
     }
-    T(x, "Jam kabini tek bir oda büyüklüğünde", JX + RW + 26, JY + 112, { s: 13, a: "left", c: COL.amb, w: 600 });
+    T(x, "Jam denizaltısı, yeni gemide tek bir oda büyüklüğünde", TX, JY + 112, { s: 13, a: "left", c: COL.amb, w: 600 });
   }
   // --- ekip: kaptan önde, üç kişi odalarda ---
   let crew = null;
