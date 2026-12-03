@@ -12,7 +12,7 @@
 
   const say=t=>{st.textContent=t;};
   const vals=()=>Object.fromEntries(ins.map(i=>[i.dataset.tarih,i.value.trim()]));
-  const fill=d=>ins.forEach(i=>{i.value=(d&&d[i.dataset.tarih])||'';});
+  const fill=d=>ins.forEach(i=>{i.value=(window.psT?psT((d&&d[i.dataset.tarih])||''):((d&&d[i.dataset.tarih])||''));});
   const b64=s=>btoa(unescape(encodeURIComponent(s)));
 
   async function load(){

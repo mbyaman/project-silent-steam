@@ -3,7 +3,7 @@
 const W = 960, H = 540, TAU = Math.PI * 2;
 const COL = { tx: "#ece8de", mut: "#8d979c", line: "#2e3a42", acc: "#e2513a", ok: "#5fcf7a", amb: "#e8a838", teal: "#3fb3a2", hull: "#1b2429", room: "#141b1f", pipe: "#7a6a48" };
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, mix = (a, b, k) => a + (b - a) * k;
-function T(x, s, px, py, o = {}) { x.fillStyle = o.c || COL.tx; x.font = `${o.w || 600} ${o.s || 14}px "Segoe UI",Arial`; x.textAlign = o.a || "center"; x.textBaseline = "middle"; x.fillText(s, px, py); }
+function T(x, s, px, py, o = {}) { x.fillStyle = o.c || COL.tx; x.font = `${o.w || 600} ${o.s || 14}px "Segoe UI",Arial`; x.textAlign = o.a || "center"; x.textBaseline = "middle"; x.fillText(window.psT ? psT(s) : s, px, py); }
 function R(x, a, b, w, h, f, st, lw = 2, r = 0) { x.beginPath(); x.roundRect(a, b, w, h, r); if (f) { x.fillStyle = f; x.fill(); } if (st) { x.strokeStyle = st; x.lineWidth = lw; x.stroke(); } }
 function C(x, a, b, r, f, st, lw = 2) { x.beginPath(); x.arc(a, b, r, 0, TAU); if (f) { x.fillStyle = f; x.fill(); } if (st) { x.strokeStyle = st; x.lineWidth = lw; x.stroke(); } }
 // oyuncu: baş + gövde, altında kısa ad

@@ -5,7 +5,7 @@ const COL = { bg0: "#0d1215", bg1: "#0a0e10", line: "#2e3a42", mut: "#8d979c", t
 const A = {};
 // ---------- yardımcılar ----------
 function bg(x) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, COL.bg0); g.addColorStop(1, COL.bg1); x.fillStyle = g; x.fillRect(0, 0, W, H); }
-function T(x, s, px, py, o = {}) { x.fillStyle = o.c || COL.tx; x.font = `${o.w || 600} ${o.s || 13}px "Segoe UI",Arial`; x.textAlign = o.a || "center"; x.textBaseline = "middle"; x.fillText(s, px, py); }
+function T(x, s, px, py, o = {}) { x.fillStyle = o.c || COL.tx; x.font = `${o.w || 600} ${o.s || 13}px "Segoe UI",Arial`; x.textAlign = o.a || "center"; x.textBaseline = "middle"; x.fillText(window.psT ? psT(s) : s, px, py); }
 function R(x, a, b, w, h, f, st, lw = 2, r = 0) { x.beginPath(); if (r) x.roundRect(a, b, w, h, r); else x.rect(a, b, w, h); if (f) { x.fillStyle = f; x.fill(); } if (st) { x.strokeStyle = st; x.lineWidth = lw; x.stroke(); } }
 function C(x, a, b, r, f, st, lw = 2) { x.beginPath(); x.arc(a, b, r, 0, TAU); if (f) { x.fillStyle = f; x.fill(); } if (st) { x.strokeStyle = st; x.lineWidth = lw; x.stroke(); } }
 function L(x, pts, st, lw = 2, dash) { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.strokeStyle = st; x.lineWidth = lw; x.setLineDash(dash || []); x.stroke(); x.setLineDash([]); }

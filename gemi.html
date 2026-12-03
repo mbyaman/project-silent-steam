@@ -95,6 +95,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-
   <aside id="panel"></aside>
 </div>
 
+<script src="i18n_en.js?v=2612032000"></script>
+<script src="lang.js?v=2612032000"></script>
 <script>
 // ---------- veri ----------
 const ROOMS=[
@@ -187,10 +189,10 @@ SYS.forEach((s,i)=>s.n=i+1);
 window.ROOMS=ROOMS;window.SYS=SYS;
 </script>
 
-<script src="gemi_anim.js?v=2612031532"></script>
+<script src="gemi_anim.js?v=2612032000"></script>
 
 <script type="module">
-import { setHotspots, setRoomLabels, focusRoom, focusSystem, home, zoom } from "./gemi3d.js?v=2612031900";
+import { setHotspots, setRoomLabels, focusRoom, focusSystem, home, zoom } from "./gemi3d.js?v=2612032000";
 const list=document.getElementById("list"),panel=document.getElementById("panel");
 const byId=Object.fromEntries(SYS.map(s=>[s.id,s]));
 let animId=null,cur=null;

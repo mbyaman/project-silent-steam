@@ -170,11 +170,11 @@ const PANEL = (x, W, H, t) => {
   ["RADAR", "YATAKH.", "ELEKTRİK", "TORPİDO", "MOTOR"].forEach((n, i) => {
     const cx = W * (.12 + i * .19), bad = i === 2 && Math.floor(t * 2.5) % 2 === 0;
     x.fillStyle = bad ? "#ff3b2a" : (i === 2 ? "#5a1a14" : "#3fa35a"); x.beginPath(); x.arc(cx, H * .42, 14, 0, 7); x.fill();
-    x.fillStyle = "#d8d0bb"; x.font = "bold 12px Arial"; x.textAlign = "center"; x.fillText(n, cx, H * .82);
+    x.fillStyle = "#d8d0bb"; x.font = "bold 12px Arial"; x.textAlign = "center"; x.fillText(window.psT ? psT(n) : n, cx, H * .82);
   });
 };
 function sign(txt, p, r = [0, 0, 0], w = 1.6) {
-  return screen(w, .28, p, r, (x, W, H) => { x.fillStyle = "#c9bb94"; x.fillRect(0, 0, W, H); x.strokeStyle = "#8a1f17"; x.lineWidth = 4; x.strokeRect(2, 2, W - 4, H - 4); x.fillStyle = "#8a1f17"; x.font = `bold ${H * .58}px Impact,Arial`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, W / 2, H / 2 + 1); }, false, 320);
+  return screen(w, .28, p, r, (x, W, H) => { x.fillStyle = "#c9bb94"; x.fillRect(0, 0, W, H); x.strokeStyle = "#8a1f17"; x.lineWidth = 4; x.strokeRect(2, 2, W - 4, H - 4); x.fillStyle = "#8a1f17"; x.font = `bold ${H * .58}px Impact,Arial`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(window.psT ? psT(txt) : txt, W / 2, H / 2 + 1); }, false, 320);
 }
 
 // ---------- 2 RADAR (jam radyosu + sonar) ----------

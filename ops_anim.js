@@ -3,7 +3,7 @@
 const W = 960, H = 460, TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 function ph(t, ds) { const tot = ds.reduce((a, b) => a + b, 0); let u = t % tot; for (let i = 0; i < ds.length; i++) { if (u < ds[i]) return { i, k: u / ds[i] }; u -= ds[i]; } return { i: ds.length - 1, k: 1 }; }
-function T(x, s, px, py, o = {}) { x.fillStyle = o.c || "#ece8de"; x.font = `${o.w || 600} ${o.s || 14}px "Segoe UI",Arial`; x.textAlign = o.a || "center"; x.textBaseline = "middle"; x.fillText(s, px, py); }
+function T(x, s, px, py, o = {}) { x.fillStyle = o.c || "#ece8de"; x.font = `${o.w || 600} ${o.s || 14}px "Segoe UI",Arial`; x.textAlign = o.a || "center"; x.textBaseline = "middle"; x.fillText(window.psT ? psT(s) : s, px, py); }
 function C(x, a, b, r, f, st, lw = 2) { x.beginPath(); x.arc(a, b, r, 0, TAU); if (f) { x.fillStyle = f; x.fill(); } if (st) { x.strokeStyle = st; x.lineWidth = lw; x.stroke(); } }
 function glow(x, a, b, r, c) { const g = x.createRadialGradient(a, b, 0, a, b, r); g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(a - r, b - r, 2 * r, 2 * r); }
 function sea(x, t) {
