@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project Silent · Yayıncı Sunumu · Solark Studio</title>
-<meta name="description" content="Project Silent: iki kişilik online co-op Soğuk Savaş denizaltı kaçışı. Solark Studio yayıncı sunumu.">
+<meta name="description" content="Project Silent: dört kişilik online co-op Soğuk Savaş denizaltı oyunu. Jam sürümünden Steam sürümüne, Solark Studio yayıncı sunumu.">
 <link rel="icon" href="media/ikon.png">
 <style>
 /* =====================================================================
@@ -162,18 +162,6 @@ body.sunum [data-fill-row].empty{display:none!important}
 .s-video .player figcaption{top:-13px}
 .s-video .hint{position:absolute;left:24px;bottom:20px;font:14px var(--mono);letter-spacing:.18em;color:rgba(239,230,207,.85)}
 
-/* ---------- 05 DÖNGÜ ---------- */
-.s-loop .steps{position:absolute;left:100px;right:100px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.step{position:relative}
-.step .shot{aspect-ratio:16/10}
-.step .n{margin-top:26px;font:14px var(--mono);letter-spacing:.2em;color:var(--red)}
-.step h3{margin-top:8px;font:400 30px/1.05 var(--head);text-transform:uppercase}
-.step p{margin-top:10px;font-size:20px;line-height:1.38;color:#d3cab3}
-.step:not(:last-child)::after{content:"→";position:absolute;right:-24px;top:72px;font:28px var(--mono);color:var(--red)}
-.s-loop .note{position:absolute;left:100px;right:100px;bottom:96px;display:flex;align-items:center;gap:18px;
-  padding:16px 22px;background:var(--panel);border:1px solid var(--line);font-size:22px;color:#ddd4bd}
-.s-loop .note b{font:14px var(--mono);letter-spacing:.2em;color:var(--green);font-weight:400;white-space:nowrap}
-
 /* ---------- 06 FARK ---------- */
 .s-diff .cards{position:absolute;left:100px;right:100px;top:270px;grid-template-columns:repeat(3,1fr)}
 .s-diff .card{padding:0;border-top:none;background:none;border:none}
@@ -263,16 +251,6 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
 .s-road .later{position:absolute;left:100px;right:100px;top:680px;font-size:22px;color:var(--mute);border-left:3px solid var(--brass);padding-left:20px}
 .s-road .later b{color:var(--ink);font-weight:600}
 
-/* ---------- 12 EKİP ---------- */
-.team{position:absolute;left:100px;right:100px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
-.member .shot{aspect-ratio:1/1}
-.member h3{margin-top:24px;font:400 28px/1.05 var(--head);text-transform:uppercase}
-.member span{display:block;margin-top:8px;font:14px var(--mono);letter-spacing:.16em;color:var(--red)}
-.s-team .studio{position:absolute;right:100px;top:128px;width:130px;height:130px;background:#000;padding:8px;border:1px solid var(--line)}
-.s-team .studio img{width:100%;height:100%;display:block}
-.s-team .proof{position:absolute;left:100px;right:100px;bottom:96px;font-size:23px;color:#ddd4bd;border-left:3px solid var(--green);padding-left:20px}
-.s-team .proof b{color:var(--ink);font-weight:600}
-
 /* ---------- 13 İŞ MODELİ + TALEP ---------- */
 /* pazar verisi */
 .salesbox{position:absolute;left:100px;right:100px;top:244px}
@@ -288,29 +266,6 @@ table.sales{width:100%;border-collapse:collapse}
 .s-sales .take{margin-top:22px;font-size:22px;line-height:1.38;color:#ddd4bd;border-left:3px solid var(--red);padding-left:20px}
 .s-sales .take b{color:var(--ink);font-weight:600}
 .src{margin-top:12px;font:12px var(--mono);letter-spacing:.06em;color:var(--dim)}
-/* steam sürümü */
-.s-ask .col{position:absolute;top:132px}
-.s-ask .c1{left:100px;width:640px}
-.s-ask .c2{left:820px;right:100px}
-.s-biz .facts div{padding:12px 0}
-.s-biz .facts span,.slide .s-biz .facts .fill.done,.s-biz .facts .fill.done{font-size:21px}
-.slide .facts .fill.done{font-size:21px;color:var(--ink)}
-.s-biz .c2 .facts div{grid-template-columns:170px 1fr}
-.wl{margin-top:26px;border:1px solid var(--line);border-top:3px solid var(--green);background:var(--panel);padding:16px 20px}
-.wl .k{font:13px var(--mono);letter-spacing:.2em;color:var(--green)}
-.wl table{width:100%;margin-top:10px;border-collapse:collapse}
-.wl th{text-align:left;font:12px var(--mono);letter-spacing:.16em;color:var(--mute);font-weight:400;padding:0 0 6px}
-.wl td{padding:7px 0;border-top:1px solid var(--line);font-size:20px;color:var(--ink)}
-.wl td b{font:400 26px var(--head);color:var(--green);margin-right:8px}
-.wl p{margin-top:10px;font:12px/1.5 var(--mono);letter-spacing:.04em;color:var(--dim)}
-/* talep */
-.s-ask2 .ready{position:absolute;left:100px;right:100px;top:240px;font-size:23px;color:#ddd4bd}
-.s-ask2 .ready b{color:var(--green);font-weight:600}
-.s-ask2 .need{position:absolute;left:100px;right:100px;top:310px;margin:0;grid-template-columns:repeat(4,1fr);gap:24px}
-.s-ask2 .need .card{padding:24px 24px 28px}
-.s-ask2 .need .card h3{font-size:28px}
-.s-ask2 .need .card p{font-size:21px}
-.s-ask2 .give{position:absolute;left:100px;right:100px;top:560px;margin:0;font-size:24px}
 .facts{margin-top:30px;border-top:1px solid var(--line)}
 .facts div{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
 .facts b{font:14px var(--mono);letter-spacing:.2em;color:var(--mute);font-weight:400}
@@ -362,26 +317,121 @@ a.flink:hover{color:var(--red)}
   #progress,#toast,#theater,#rotate{display:none!important}
   [data-fill-row].empty{display:none!important}
 }
+
+/* ---------- ortak: metin sütunu ---------- */
+.txt .lead{margin-top:0;font-size:22px;line-height:1.42;max-width:none;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.txt dt{margin-top:14px;font:600 21px/1.2 var(--body);color:var(--ink);padding-left:18px;position:relative}
+.txt dt::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--red)}
+.txt dd{margin-top:4px;padding-left:18px;font-size:19px;line-height:1.4;color:#cfc6af}
+.s-head{position:absolute;left:100px;top:132px}
+.s-head h2{font-size:60px}
+
+/* ---------- JAM'DEN STEAM'E ---------- */
+.s-cmp .left{position:absolute;left:100px;top:132px;width:520px}
+.s-cmp .left .lead{font-size:23px}
+.s-cmp .nums{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.s-cmp .nums div{padding:14px 0;border-bottom:1px solid var(--line)}
+.s-cmp .nums b{display:block;font:400 46px/1 var(--head);color:var(--ink)}
+.s-cmp .nums b i{font-style:normal;color:var(--red);margin:0 8px;font-size:34px}
+.s-cmp .nums span{display:block;margin-top:6px;font:12px var(--mono);letter-spacing:.16em;color:var(--mute)}
+table.cmp{position:absolute;left:680px;right:100px;top:150px;width:820px;border-collapse:collapse}
+.cmp th{text-align:left;font:13px var(--mono);letter-spacing:.2em;color:var(--brass);font-weight:400;padding:0 16px 10px 0;border-bottom:1px solid var(--line)}
+.cmp th.s{color:var(--green)}
+.cmp td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.3;color:var(--mute);vertical-align:top}
+.cmp td:first-child{font:13px var(--mono);letter-spacing:.16em;color:var(--red);width:130px;padding-top:15px}
+.cmp td:nth-child(2){width:250px}
+.cmp td:last-child{color:var(--ink)}
+
+/* ---------- EKİP VE İLETİŞİM ---------- */
+.s-crew .ekv{position:absolute;left:100px;top:300px;width:800px;height:450px}
+.ekv canvas{display:block;width:100%;height:100%;background:#081014;cursor:pointer}
+.ekbtn{position:absolute;right:12px;top:12px;z-index:3;font:13px var(--mono);letter-spacing:.14em;color:var(--ink);background:rgba(12,13,10,.85);border:1px solid var(--line);padding:7px 12px;cursor:pointer}
+.ekbtn:hover{border-color:var(--red)}
+.s-crew .hint{position:absolute;left:100px;top:768px;font:12px var(--mono);letter-spacing:.14em;color:var(--dim)}
+.s-crew .txt{position:absolute;left:960px;right:100px;top:132px}
+
+/* ---------- DENİZALTI (3D) ---------- */
+.s-sub .s-head{right:100px;display:flex;align-items:flex-end;gap:48px}
+.s-sub .s-head>div{flex:none}
+.s-sub .s-head h2{white-space:nowrap}
+.s-sub .s-head p{font-size:21px;line-height:1.4;color:#ddd4bd;max-width:760px;padding-bottom:6px}
+.s-sub .frame{position:absolute;left:100px;right:100px;top:262px;bottom:86px}
+.s-sub iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+
+/* ---------- GÖREVLER (galeri) ---------- */
+.gal{position:absolute;left:100px;top:270px;width:900px;bottom:92px;display:flex;flex-direction:column}
+.gseg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gseg button{display:flex;align-items:center;gap:14px;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);padding:10px 16px;cursor:pointer;color:var(--mute);font-family:var(--body)}
+.gseg b{display:block;font:400 22px/1 var(--head);text-transform:uppercase}
+.gseg span{display:block;margin-top:5px;font-size:16px}
+.gseg i{margin-left:auto;font:400 32px var(--head);font-style:normal}
+.gseg button.on{color:var(--ink);background:#1d1e16}
+.gseg button[data-g=j].on{border-left-color:var(--brass)}.gseg button[data-g=j].on b,.gseg button[data-g=j].on i{color:var(--brass)}
+.gseg button[data-g=n].on{border-left-color:var(--green)}.gseg button[data-g=n].on b,.gseg button[data-g=n].on i{color:var(--green)}
+.gsel{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.gsel button{font:13px var(--mono);letter-spacing:.06em;color:var(--mute);background:none;border:1px solid var(--line);padding:6px 10px;cursor:pointer;text-transform:uppercase}
+.gsel button:hover{color:var(--ink)}
+.gsel button.on{color:#fff;background:var(--red-d);border-color:var(--red)}
+.gview{flex:1;min-height:0;display:flex;gap:14px;align-items:stretch}
+.gview>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.gview>em{align-self:center;font:30px var(--mono);font-style:normal;color:var(--red)}
+.gview span{font:12px var(--mono);letter-spacing:.18em;color:var(--brass)}
+.gview span.s{color:var(--green)}
+.gview img,.gview canvas{display:block;width:100%;flex:1;min-height:0;object-fit:contain;background:#0b0f11;border:1px solid var(--line)}
+.gtitle{margin-top:12px;font:400 28px/1 var(--head);text-transform:uppercase}
+.gtitle small{font:13px var(--mono);letter-spacing:.18em;color:var(--red);margin-left:14px}
+.gdesc{margin-top:8px;font-size:20px;line-height:1.4;color:#ddd4bd;min-height:56px}
+.s-gal .txt{position:absolute;left:1060px;right:100px;top:132px}
+
+/* ---------- KONTROL EKİPTE ---------- */
+.s-diff .cards.c4{grid-template-columns:repeat(4,1fr);gap:24px;top:250px}
+.s-diff .c4 .card .shot{aspect-ratio:16/9;margin-bottom:20px}
+.s-diff .c4 .card .shot canvas{display:block;width:100%;height:100%}
+.s-diff .c4 .card h3{font-size:26px}
+.s-diff .c4 .card p{font-size:19px}
+.s-diff .quote.q2{bottom:150px}
+.s-diff .quote.q1{bottom:96px}
+
+/* ---------- OPERASYONLAR ---------- */
+.s-ops .opv{position:absolute;left:100px;top:300px;width:860px;height:412px}
+.opv canvas{display:block;width:100%;height:100%;background:#06141b}
+.s-ops .txt{position:absolute;left:1010px;right:100px;top:132px}
+.optabs{display:flex;gap:8px;margin:16px 0 14px}
+.optabs button{flex:1;font:400 20px var(--head);text-transform:uppercase;color:var(--mute);background:var(--panel);border:1px solid var(--line);padding:10px 4px;cursor:pointer}
+.optabs button.on{color:#fff;background:var(--red-d);border-color:var(--red)}
+#opinfo h4{font:400 26px/1.1 var(--head);text-transform:uppercase;color:var(--ink);font-weight:400}
+#opinfo p{margin-top:8px;font-size:19px;line-height:1.42;color:#cfc6af}
+#opinfo ol{list-style:none;counter-reset:s;margin-top:12px}
+#opinfo li{counter-increment:s;position:relative;padding:8px 0 8px 38px;border-top:1px solid var(--line);font-size:18px;line-height:1.35;color:var(--dim);transition:color .2s}
+#opinfo li::before{content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font:12px var(--mono);color:var(--mute)}
+#opinfo li.on{color:var(--ink)}
+#opinfo li.on::before{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ---------- YAYIN PLANI ---------- */
+.s-road .road{top:300px}
+.s-road .lead{max-width:1300px;font-size:24px}
+.s-gal h2{font-size:50px;white-space:nowrap}
+
 </style>
 </head>
 <body>
 <div id="stage">
 
-<!-- ============ 01 · KAPAK ============ -->
-<section class="slide s-cover" data-title="Kapak" data-note="(41PlayLab Jam'de birinci olduk; bunu en başta söyle.) Merhaba, biz Solark Studio. Size Project Silent'ı anlatacağız: iki kişilik, online co-op bir Soğuk Savaş denizaltı kaçışı. Tek cümleyle: konuşmadan kurtuluş yok.">
+<!-- ============ KAPAK ============ -->
+<section class="slide s-cover" data-title="Kapak" data-note="(Önce birinciliği söyle: 41PlayLab Jam'de birinci olduk.) Merhaba, biz Solark Studio. Size Project Silent'ı anlatacağız. Oyun jam'de iki kişilik bir denizaltı kaçışı olarak doğdu ve birincilik aldı. Şimdi onu dört kişilik, altı odalı bir denizaltıda geçen online co-op bir Steam oyununa dönüştürüyoruz. Bu sunumda önce jam'de kanıtlanmış çekirdeği, sonra Steam sürümünde eklenenleri, en sonda da yayın planını göreceksiniz. Tek cümleyle: iletişim olmadan kurtuluş yok.">
   <div class="bg"></div>
   <div class="inner">
     <div class="label">Yayıncı sunumu <i>·</i> Dosya № 0417</div>
     <h1 lang="en">Project<br>Silent</h1>
     <div class="cyr">ПРОЕКТ ТИШИНА</div>
-    <p class="lead">İki kişilik Soğuk Savaş dönemi denizaltı kaçış operasyonu.<br><b>İletişim olmadan kurtuluş yok.</b></p>
+    <p class="lead">Soğuk Savaş döneminde geçen, dört kişilik online co-op denizaltı oyunu.<br><b>İletişim olmadan kurtuluş yok.</b></p>
     <div class="badges">
       <div class="stamp">СОВЕРШЕННО СЕКРЕТНО</div>
     </div>
   </div>
   <div class="meta">
     <img src="media/logo_solark.png" alt="Solark Studio logosu">
-    <span><b>SOLARK STUDIO</b><br>2 OYUNCU · ONLINE CO-OP · 7–10 DAKİKALIK TURLAR</span>
+    <span><b>SOLARK STUDIO</b><br>4 OYUNCU · ONLINE CO-OP · PC / STEAM</span>
   </div>
   <div class="jam-medal" role="img" aria-label="41PlayLab Jam birincilik madalyası">
     <div class="hang">
@@ -422,100 +472,192 @@ a.flink:hover{color:var(--red)}
   <div class="icon"><img src="media/ikon.png" alt="Project Silent oyun ikonu"></div>
 </section>
 
-<!-- ============ 02 · TEK CÜMLE ============ -->
-<section class="slide s-hook" data-title="Oyun tek cümlede" data-note="Tek cümleyle: Keep Talking and Nobody Explodes'un iletişim gerilimi, bir Soğuk Savaş denizaltısının kabininde. 1985'teyiz; iki Sovyet ajanı çaldıkları Amerikan denizaltısını kanyondan kaçırıyor. Kabindeki her sistem bir bulmaca ve hepsi aynı anda bozuluyor. Üç temel direk: iletişim, üst üste binen krizler, kısa turlar.">
+<!-- ============ OYUN ============ -->
+<section class="slide s-hook" data-title="Oyun tek cümlede" data-note="Tek cümleyle: Keep Talking and Nobody Explodes'un iletişim gerilimi, bir Soğuk Savaş denizaltısının içinde. Keep Talking'de bir kişi bombayı görür, öbürü el kitabını okur; ikisi konuşarak bombayı söker. Bizde bu fikir bir denizaltıya taşınıyor: dört kişilik ekip birbirini göremeyen altı odaya dağılıyor, gemideki her sistem bir bulmaca ve arızalar aynı anda geliyor. Oyunun üç dayanağı var: iletişimin kendisi oyun, krizler üst üste biniyor ve her operasyon ekibi farklı bir baskı altına sokuyor.">
   <div class="left">
     <div class="label">01 <i>/</i> Oyun</div>
     <h2>İLETİŞİM OLMADAN<br><em>kurtuluş yok.</em></h2>
-    <p class="lead"><b>Keep Talking and Nobody Explodes</b> gerilimi, bir <b>Soğuk Savaş denizaltısının</b> dar kabininde. İki oyuncu çalıntı bir denizaltıyı kanyondan kaçırır; kabindeki her sistem bir bulmacadır ve hepsi aynı anda bozulur.</p>
+    <p class="lead"><b>Keep Talking and Nobody Explodes</b> gerilimi, bir <b>Soğuk Savaş denizaltısının</b> içinde. Dört kişilik ekip birbirini göremeyen altı odaya dağılır; gemideki her sistem bir bulmacadır ve arızalar aynı anda gelir.</p>
   </div>
-  <figure class="shot right"><img src="media/coop_tarif.jpg" alt="Bir oyuncu öbürüne tarif ediyor"><figcaption>İKİ OYUNCU ÇIKAN KRİZLER BİRLİKTE YÖNETİLİR</figcaption></figure>
+  <figure class="shot right"><img src="media/coop_tarif.jpg" alt="Bir oyuncu öbürüne tarif ediyor"><figcaption>KRİZLER BİRLİKTE YÖNETİLİR</figcaption></figure>
   <div class="cards">
-    <div class="card"><div class="k">01</div><h3>İletişim oyunun kendisi</h3><p>“Sola, biraz yukarı… ATEŞ!” Bir oyuncu haber verirken, kontrol öbüründe.</p></div>
-    <div class="card"><div class="k">02</div><h3>Krizler üst üste gelir</h3><p>Elektrik, kablo, şifre, torpido, oksijen gibi çeşitli bulmacalar var. Gerilim dalga dalga yükselir.</p></div>
-    <div class="card"><div class="k">03</div><h3>Kısa, tekrar oynanır</h3><p>Bir tur 7–10 dakika. Batınca “bir daha” demek ve oyunu yeniden denemek kolaydır.</p></div>
+    <div class="card"><div class="k">01</div><h3>İletişim oyunun kendisi</h3><p>Bilgi bir odada, kontrol başka odada. Radar hedefi görür, torpido odası ateşler; vuruş ancak iki oda konuşursa olur.</p></div>
+    <div class="card"><div class="k">02</div><h3>Krizler üst üste gelir</h3><p>Elektrik kesintisi, kablo arızası, şifre değişimi, oksijen basıncı, torpido saldırısı. Ekip işleri paylaşmazsa gemi batar.</p></div>
+    <div class="card"><div class="k">03</div><h3>Her operasyon yeni bir baskı</h3><p>Kaçış, Av, Buz Altı: aynı gemi ve aynı ekip, her seferinde farklı bir hedef, harita ve tehlike.</p></div>
   </div>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
   <div class="foot"><span>OYUN</span><span class="num"></span></div>
 </section>
 
-<!-- ============ 03 · HİKÂYE ============ -->
-<section class="slide s-story" data-title="Kurgu" data-note="Kurgu basit ve güçlü: 1985, iki Sovyet ajanı Amerikalıların gizli sonarı Project Silent'ı taşıdığı denizaltıyla birlikte Norfolk'tan çaldı. Amerikan donanması peşlerinde. Dar bir kanyondan geçip Severomorsk'a ulaşmaları gerek. Oyun, introdaki bu sinematik ile açılıyor: Rusça seslendirme, Türkçe altyazı.">
+<!-- ============ KURGU ============ -->
+<section class="slide s-story" data-title="Kurgu" data-note="Kurgu: 1985. Bir Sovyet ekibi, Amerikalıların gizli sonarı Project Silent'ı taşıdığı denizaltıyla birlikte Norfolk'tan çalıyor. Amerikan donanması peşlerinde. İlk operasyonda hedef, dar bir kanyondan geçip Severomorsk'a, Sovyet sularına ulaşmak; bu bölüm jam sürümünde oynanan bölümün genişletilmiş hâli. Sonraki operasyonlarda aynı çalıntı denizaltıyla yeni görevlere çıkılıyor. Oyun sinematik bir introyla açılıyor: Rusça seslendirme, Türkçe altyazı.">
   <div class="left">
     <div class="label">02 <i>/</i> Kurgu</div>
     <h2>1985.<br><em>Çalıntı</em> bir sonar.</h2>
     <div class="rows">
-      <div class="row"><b>DURUM</b><span>İki Sovyet ajanı, ABD’nin gizli sonarı <strong>Project Silent</strong>’ı denizaltısıyla birlikte Norfolk’tan çaldı.</span></div>
-      <div class="row"><b>AMAÇ</b><span>Dar bir kaya kanyonundan geçip Severomorsk’a, Sovyet sularına ulaşmak.</span></div>
-      <div class="row"><b>TEHDİT</b><span>Amerikan donanması peşte. Denizaltı huysuz; arıza üstüne arıza verir. Ajanlar çalıntı denizaltını kontrol etmeye çalışır.</span></div>
+      <div class="row"><b>DURUM</b><span>Bir Sovyet ekibi, ABD’nin gizli sonarı <strong>Project Silent</strong>’ı denizaltısıyla birlikte Norfolk’tan çaldı.</span></div>
+      <div class="row"><b>AMAÇ</b><span>İlk operasyonda dar bir kaya kanyonundan geçip Severomorsk’a, Sovyet sularına ulaşmak. Sonraki operasyonlarda aynı denizaltıyla yeni görevler.</span></div>
+      <div class="row"><b>TEHDİT</b><span>Amerikan donanması peşte. Çalıntı denizaltı tanımadık bir gemidir ve arıza üstüne arıza verir.</span></div>
     </div>
   </div>
   <div class="grid">
     <figure class="shot"><img src="media/intro_dosya.webp" alt="Introdan: ABD Donanması dosyası, durum çalındı"><figcaption>INTRO · DOSYA 0417-S</figcaption></figure>
     <figure class="shot"><img src="media/intro_harita.webp" alt="Introdan: Norfolk'tan Severomorsk'a rota"><figcaption>ROTA: SEVEROMORSK</figcaption></figure>
-    <figure class="shot"><img src="media/intro_kabin.webp" alt="Introdan: kabinde iki ajan"><figcaption>İKİ AJAN</figcaption></figure>
+    <figure class="shot"><img src="media/intro_kabin.webp" alt="Introdan: kabindeki Sovyet ajanları"><figcaption>SOVYET EKİBİ</figcaption></figure>
     <figure class="shot"><img src="media/intro_sonar.webp" alt="Introdan: sonar, arkadan gelen temaslar"><figcaption>PEŞİMİZDELER</figcaption></figure>
   </div>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
   <div class="foot"><span>KURGU</span><span class="num"></span></div>
 </section>
 
-<!-- ============ 04 · VİDEO ============ -->
-<section class="slide s-video" data-title="Oynanış videosu" data-note="Şimdi oyundan bir dakika izleyelim. Videoya tıkla ya da V'ye bas: tam ekran açılır, oynat'a bas. Esc kapatır; sonra ileri.">
+<!-- ============ VİDEO ============ -->
+<section class="slide s-video" data-title="Oynanış videosu" data-note="Şimdi jam sürümünden bir dakika izleyelim. Videoya tıkla ya da V'ye bas: tam ekran açılır. Esc kapatır; sonra ileri. İzlerken şunu söyle: gördüğünüz, oyunun çekirdeği. İki oyuncu tek kabinde, arızalar aynı anda geliyor ve tek çıkış yolu konuşmak. Steam sürümü bu çekirdeği koruyor ve dört oyuncuya, altı odaya taşıyor.">
   <div class="left">
     <div class="label">03 <i>/</i> Oynanış</div>
     <h2>1 dakika<br><em>kabinde</em></h2>
-    <p class="lead" style="font-size:24px">Oyundan kurgulanmış bir dakika: iki kişi, tek denizaltı, her şey aynı anda.</p>
+    <p class="lead" style="font-size:23px">Jam sürümünden kurgulanmış bir dakika. Oyunun çekirdeği burada: arızalar aynı anda gelir, tek çıkış yolu konuşmaktır.</p>
+    <p class="lead" style="font-size:21px;color:var(--mute)">Steam sürümü bu çekirdeği korur; dört oyuncuya ve altı odalı bir denizaltıya taşır.</p>
   </div>
   <figure class="shot player" data-video="media/oynanis.mp4" data-poster="media/oynanis_poster.jpg">
     <div class="play"></div>
     <div class="hint">TIKLA · TAM EKRAN OYNAR</div>
-    <figcaption>OYNANIŞ · OYUN İÇİ KAYIT</figcaption>
+    <figcaption>OYNANIŞ · JAM SÜRÜMÜ</figcaption>
   </figure>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
   <div class="foot"><span>OYNANIŞ</span><span class="num"></span></div>
 </section>
 
-<!-- ============ 05 · DÖNGÜ ============ -->
-<section class="slide s-loop" data-title="Bir tur" data-note="Bir tur 7 ila 10 dakika. Önce sistemleri açarsın: radyoda frekansı bul, Mors'u çöz, şifreyi sonara yaz. Sonra kanyonu geçersin: dümen, hız ve derinlik kolu; rota çizili değil, pusula lambaları yön verir. Bu arada krizler gelir: elektrik kesintisi, kablo arızası, şifre değişimi, torpido dalgası. Rastgele ama üst üste binmeyecek şekilde ayarlı. Sonunda iki son var. Cevapların hepsi masadaki 16 sayfalık el kitabında.">
-  <div class="label">04 <i>/</i> Oyun döngüsü</div>
-  <h2>Bir tur: <em>7–10 dakika</em></h2>
-  <div class="steps">
-    <div class="step"><figure class="shot"><img src="media/hd_frekans.webp" alt="Oyundan kayıt: radyonun düğmeleri çevriliyor"><figcaption>RADYO</figcaption></figure>
-      <div class="n">01</div><h3>Sistemi aç</h3><p>Radyoda frekansı bul, Mors’u çöz, şifreyi sonara yaz.</p></div>
-    <div class="step"><figure class="shot"><img src="media/direksiyon.gif" alt="Oyundan kayıt: dümen çevriliyor"><figcaption>DÜMEN</figcaption></figure>
-      <div class="n">02</div><h3>Kanyonu geç</h3><p>Dümen, hız ve derinlik kolu. Rota çizili değil; yönü pusula lambaları söyler.</p></div>
-    <div class="step"><figure class="shot"><img src="media/hd_sigorta.webp" alt="Oyundan kayıt: sigorta panosunda şalter indiriliyor"><figcaption>SİGORTA</figcaption></figure>
-      <div class="n">03</div><h3>Krizi söndür</h3><p>Elektrik kesintisi, kablo arızası, şifre değişimi, torpido dalgası.</p></div>
-    <div class="step"><figure class="shot"><img src="media/son_iyi.webp" alt="İyi son: yüzeye çıkış"><figcaption>İKİ SON</figcaption></figure>
-      <div class="n">04</div><h3>Kurtul ya da bat</h3><p>Yüzeye çık, Sovyet sularına ulaş ya da cevapsız bir telsizle sessizliğe göm.</p></div>
+<!-- ============ JAM'DEN STEAM'E ============ -->
+<section class="slide s-cmp" data-title="Jam'den Steam'e" data-note="Jam'de neyi kanıtladık, Steam'de ne büyüyor: bu sayfa ikisini yan yana koyuyor. Jam sürümünde iki oyuncu tek kabinde, altı bulmacayla, yedi ila on dakikalık tek bir bölüm oynuyordu; bu hâliyle jam birincisi oldu. Steam sürümünde dört kişilik bir ekip altı odalı bir denizaltıyı yönetiyor. Roller ayrılıyor: kaptan gemiyi sürüp emir veriyor, mürettebat odalar arasında koşuyor. Jam bulmacalarının hepsi korunuyor ve kendi odalarına taşınıyor; yanına on bir yeni istasyon ekleniyor. Tek bölüm yerine üç operasyon var. Satış tarafında jam sürümü Steam'de ücretsiz demo oluyor, oyun Erken Erişim'le satışa çıkıyor.">
+  <div class="left">
+    <div class="label">04 <i>/</i> Jam'den Steam'e</div>
+    <h2>Kanıtlanmış<br><em>çekirdek,</em><br>büyüyen oyun</h2>
+    <p class="lead">Jam’de iki oyuncunun tek kabinde test ettiği iletişim oyunu, Steam’de dört kişilik bir ekibin altı odalı bir denizaltıyı birlikte yönettiği tam bir oyuna dönüşür.</p>
+    <div class="nums">
+      <div><b>2<i>→</i>4</b><span>OYUNCU</span></div>
+      <div><b>1<i>→</i>6</b><span>ODA</span></div>
+      <div><b>6<i>+</i>11</b><span>JAM GÖREVİ + YENİ İSTASYON</span></div>
+      <div><b>1<i>→</i>3</b><span>BÖLÜM → OPERASYON</span></div>
+    </div>
   </div>
-  <div class="note"><b>EL KİTABI</b>Cevaplar masadaki 16 sayfalık el kitabında. Okuyan anlatır, öbürü uygular.</div>
+  <table class="cmp">
+    <thead><tr><th></th><th>JAM SÜRÜMÜ</th><th class="s">STEAM SÜRÜMÜ</th></tr></thead>
+    <tbody>
+      <tr><td>OYUNCU</td><td>İki oyuncu, online co-op</td><td>Dört kişilik ekip, online co-op</td></tr>
+      <tr><td>MEKÂN</td><td>Tek kabin</td><td>Altı odalı denizaltı: kaptan odası, radar, torpido, elektrik, motor ve akü, yatakhane</td></tr>
+      <tr><td>ROLLER</td><td>İki eşit oyuncu; biri okur, öbürü uygular</td><td>Kaptan gemiyi sürer ve emir verir; mürettebat odalar arasında koşarak arızaları giderir</td></tr>
+      <tr><td>İLETİŞİM</td><td>Aynı kabinde yan yana konuşma</td><td>Mesafeye bağlı sesli iletişim ve odalar arası konuşma boruları</td></tr>
+      <tr><td>GÖREVLER</td><td>Sigorta, kablo, oksijen, radyo ve sonar şifresi, torpido, karşı torpido</td><td>Jam görevleri kendi odalarında, yanında 11 yeni istasyon; iki, üç ve dört kişilik görevler</td></tr>
+      <tr><td>TEHLİKE</td><td>Arızalar ve Amerikan torpidoları</td><td>Sessiz seyir, derinlik bombaları; yangın ve su alma ile oda oda hasar</td></tr>
+      <tr><td>İÇERİK</td><td>Tek bölüm, 7–10 dakikalık tur</td><td>Üç operasyon: Kaçış, Av, Buz Altı; her biri ayrı harita, hedef ve açılış sinematiği</td></tr>
+      <tr><td>YAYIN</td><td>Ücretsiz jam sürümü (itch.io)</td><td>Steam’de ücretsiz demo, ardından ücretli Erken Erişim ve 1.0 sürümü</td></tr>
+    </tbody>
+  </table>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
-  <div class="foot"><span>OYUN DÖNGÜSÜ</span><span class="num"></span></div>
+  <div class="foot"><span>JAM'DEN STEAM'E</span><span class="num"></span></div>
 </section>
 
-<!-- ============ 06 · FARK ============ -->
-<section class="slide s-diff" data-title="Farkımız" data-note="Bizi ayıran şey: kontrol iki kişide. Oksijen basıncı hep yükselir; iki oyuncu iki pompayı aynı anda basılı tutmazsa düşmez, yüzde yüzde tüpler patlar. Torpidoda biri sonarı izleyip tarif eder, öbürü joystikle nişan alıp ateşler; dört isabette batarız. Şifre zinciri radyodan sonara uzanır ve dört dakikada bir değişir. Ve bu panik izlenir: yayıncılar için hazır içerik.">
-  <div class="label">05 <i>/</i> Farkımız</div>
-  <h2>Kontrol <em>iki kişide</em></h2>
-  <div class="cards">
-    <div class="card"><figure class="shot"><img src="media/hd_oksijen.webp" alt="Oyundan kayıt: iki pompa kolu birlikte basılı tutuluyor"><figcaption>İKİ KOL, AYNI AN</figcaption></figure>
-      <div class="k">OKSİJEN BASINCI</div><h3>İkisi birden, yoksa hiç</h3><p>Basınç durmadan yükselir. İki pompa aynı anda basılı tutulur; biri bırakırsa boşaltma durur. %100’de tüpler patlar.</p></div>
-    <div class="card"><figure class="shot"><img src="media/torpido_imha.webp" alt="Oyundan kayıt: sonarda gelen Amerikan torpidosu vuruluyor"><figcaption>KÖR ATIŞ</figcaption></figure>
-      <div class="k">KARŞI TORPİDO</div><h3>Biri görür, öbürü vurur</h3><p>Sonarı izleyen tarif eder, dümendeki joystikle nişan alınıp ateşlenir. Dört isabette denizaltı batar.</p></div>
-    <div class="card"><figure class="shot"><img src="media/hd_mors.webp" alt="Oyundan kayıt: Mors kelimesi sonarın klavyesine yazılıyor"><figcaption>ŞİFRE ZİNCİRİ</figcaption></figure>
-      <div class="k">RADYO → MORS → SONAR</div><h3>Duy, çöz, yaz</h3><p>Frekansı bul, Mors’u duvardaki tebeşir tablosuyla çöz, kelimeyi sonara yaz. Dört dakikada bir değişir.</p></div>
+<!-- ============ EKİP VE İLETİŞİM ============ -->
+<section class="slide s-crew" data-title="Ekip ve iletişim" data-note="Animasyon jam kabini ile yeni denizaltıyı aynı ölçekte gösteriyor. Durdurmak için animasyona tıkla; alttaki adımlara tıklayıp istediğin yere geçebilirsin. Jam'de iki oyuncu aynı kabinde yan yana çalışıyordu. Steam sürümünde dört kişi birbirini göremeyen altı odaya dağılıyor. Kaptan, kaptan odasından gemiyi sürüyor, 3D haritayı ve arıza panosunu izliyor, ekibe emir veriyor; mürettebat odalar arasında koşarak arızaları gideriyor. Ses mesafeye bağlı: aynı odadakiler doğrudan konuşuyor, başka odadakini duyamıyorsun. Odalar arasında konuşmak için 80'lerin denizaltılarındaki konuşma boruları var. Düşman yakındayken konuşmak da gürültü sayılıyor; ekip ne zaman konuşup ne zaman susacağına birlikte karar veriyor.">
+  <div class="s-head">
+    <div class="label">05 <i>/</i> Ekip ve iletişim</div>
+    <h2>İki kişiden<br><em>dört kişilik ekibe</em></h2>
   </div>
-  <p class="quote"><b>Panik izlenir:</b> iki kişinin birbirine bağırdığı her an, yayın ve kısa video için hazır içerik.</p>
+  <figure class="shot ekv"><button class="ekbtn" id="ekPlay" title="Durdur / oynat">❚❚ DURDUR</button><canvas id="ekcv" width="960" height="540" aria-label="Jam kabini ile altı odalı yeni denizaltının boyut karşılaştırması"></canvas><figcaption>JAM KABİNİ · YENİ DENİZALTI · AYNI ÖLÇEK</figcaption></figure>
+  <p class="hint">ANİMASYONA TIKLA: DURDUR / OYNAT · ALTTAKİ ADIMLARA TIKLA: O ADIMA GİT</p>
+  <div class="txt">
+    <p class="lead">Jam sürümünde iki oyuncu aynı kabinde, yan yana çalışıyordu. Steam sürümünde dört kişilik ekip birbirini göremeyen altı odaya dağılır. Oyunun zorluğu ve eğlencesi, doğru bilgiyi doğru kişiye zamanında ulaştırmaktan doğar.</p>
+    <dl>
+      <dt>Dört oyunculu çevrim içi oynanış</dt><dd>Arkadaş grupları için dört kişilik ekip. Her oyuncunun gemide kendi görevi ve çalıştığı odalar vardır; kimse boşta kalmaz.</dd>
+      <dt>Kaptan ve mürettebat</dt><dd>Kaptan, kaptan odasından gemiyi sürer, 3D haritayı ve arıza panosunu izler, ekibe emir verir. Mürettebat odalar arasında koşarak arızaları giderir. Her oturumda farklı bir ekip dinamiği ortaya çıkar.</dd>
+      <dt>Mesafeye bağlı sesli iletişim</dt><dd>Aynı odadakiler doğrudan konuşur; ses uzaklıkla azalır, çelik bölmelerde yankılanır. Başka odadaki arkadaşınızı duyamazsınız.</dd>
+      <dt>Konuşma boruları</dt><dd>80’lerin denizaltılarındaki haberleşme sistemi oyuna taşınır. Oyuncu bir boru ağzına geçip hangi odayla konuşacağını seçer. Kaptan odasında her odaya giden ayrı bir boru bulunur.</dd>
+      <dt>Konuşmanın da bir bedeli var</dt><dd>Düşman yakındayken konuşmak gürültü sayılır. Ekip ne zaman konuşup ne zaman susacağına birlikte karar verir.</dd>
+    </dl>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>EKİP VE İLETİŞİM</span><span class="num"></span></div>
+</section>
+
+<!-- ============ DENİZALTI ============ -->
+<section class="slide s-sub" data-title="Denizaltı (3D)" data-note="Bu, Steam sürümündeki denizaltının üç boyutlu planı. Fareyle çevirebilir, tekerlekle ya da alttaki artı eksi düğmeleriyle yakınlaştırabilirsin; Tam ekran düğmesi planı ekranı kaplayacak şekilde açar. Soldaki listeden ya da plandaki numaralı noktalardan bir istasyon seçince, o istasyonun nasıl çalıştığı ve bozulunca gemiye ne olduğu sağda açılıyor. Altı oda var: kaptan odası, radar odası, torpido odası, elektrik odası, motor ve akü odası, yatakhane. Her odada farklı istasyonlar var, bu yüzden ekip gemiye dağılmak zorunda. Okla devam edebilirsin; tam ekrandayken önce Esc ile çık.">
+  <div class="s-head">
+    <div>
+      <div class="label">06 <i>/</i> Denizaltı</div>
+      <h2>Altı odalı <em>denizaltı</em></h2>
+    </div>
+    <p>Kaptan odası, radar, torpido, elektrik, motor ve akü, yatakhane. Her odanın kendi istasyonları vardır; ekip gemiye dağılmak zorundadır. Fareyle çevirin, yakınlaştırın, tam ekranda inceleyin.</p>
+  </div>
+  <figure class="shot frame"><iframe allow="fullscreen" allowfullscreen data-src="gemi.html?v=2612032100" title="6 odalı denizaltı: odalar ve istasyonlar"></iframe><figcaption>3D PLAN · ÇEVİR, YAKINLAŞTIR, TAM EKRAN</figcaption></figure>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>DENİZALTI</span><span class="num"></span></div>
+</section>
+
+<!-- ============ GÖREVLER ============ -->
+<section class="slide s-gal" data-title="Görevler ve istasyonlar" data-note="Burada görevleri tek tek görüyoruz. Soldaki iki düğmeyle grup değişiyor. Jam'den taşınanlarda solda jam sürümündeki kayıt, sağda Steam sürümündeki hâli var: sigorta kutusu, dümen kabloları, oksijen basıncı, radyo ve sonar şifresi, torpido ateşleme, karşı torpido. Bunlar jam'de oyuncularla test edildi ve çalıştığını biliyoruz; şimdi her biri kendi odasına taşınıyor. Yeni istasyonlarda Steam sürümüyle gelen on bir görev var: 3D seyir haritası, arıza panosu, otopilot, konuşma boruları, sonarla mayın tespiti, havalandırma fanları, yakıt hattı, akü, dizel motor ısısı, sessiz seyir ve hasar. Galeri sekiz saniyede bir kendiliğinden ilerliyor; bir göreve tıklayınca o görev açılıyor.">
+  <div class="s-head">
+    <div class="label">07 <i>/</i> Görevler</div>
+    <h2>Jam’den gelen, <em>yeni eklenen</em></h2>
+  </div>
+  <div class="gal">
+    <div class="gseg"><button data-g="j" class="on"><div><b>Jam’den taşınan</b><span>Jam’de oynanan bulmacalar, yeni odalarında</span></div><i>6</i></button><button data-g="n"><div><b>Yeni istasyonlar</b><span>Steam sürümüyle gelen görevler</span></div><i>11</i></button></div>
+    <div class="gsel" id="gsel"></div>
+    <div class="gview" id="gview"></div>
+    <div class="gtitle" id="gtitle"></div>
+    <p class="gdesc" id="gdesc"></p>
+  </div>
+  <div class="txt">
+    <p class="lead">Jam’de test edilen bulmacalar korunur ve yeni odalarına taşınır. Yanlarına, birden fazla oyuncunun aynı anda çalışmasını gerektiren yeni görevler eklenir. Ekibin her hatası gemiye hasar olarak döner; bu da her operasyonu gergin ve tekrar oynanabilir kılar.</p>
+    <dl>
+      <dt>Jam bulmacaları yeni odalarında</dt><dd>Sigorta kutusu ve dümen kabloları elektrik odasına, oksijen basıncı yatakhaneye, radyo ve sonar şifresi radar odasına, torpido ateşleme torpido odasına taşınır.</dd>
+      <dt>Kaptanın araçları</dt><dd>3D seyir haritası, arıza panosu, otopilot ve her odaya giden konuşma boruları kaptan odasında toplanır.</dd>
+      <dt>Geminin bakımı</dt><dd>Havalandırma fanları, yakıt hattı, akü ve dizel motor ısısı geminin yürümesini sağlar; biri aksarsa ekip oraya koşar.</dd>
+    </dl>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>GÖREVLER</span><span class="num"></span></div>
+</section>
+
+<!-- ============ KONTROL EKİPTE ============ -->
+<section class="slide s-diff" data-title="Farkımız: kontrol ekipte" data-note="Bizi ayıran şey: kontrol tek bir oyuncuda değil, ekipte. İki kişilik görevlerden başlayalım: oksijen basıncı durmadan yükseliyor; iki oyuncu iki pompayı aynı anda basılı tutmazsa düşmüyor. Torpido atışında radar odası hedefi görüyor ama nişangâhı yok; torpido odasının nişangâhı var ama hedefi göremiyor. Vuruş ancak iki oda konuşursa oluyor. Üç kişilik görevde dizel motor ısındığında üç oyuncu aynı ritimle pompalara basıyor. Dört kişilik görevde, sessiz seyirde, düşman gemisi üstümüzden geçerken herkes yerinde duruyor; adım, konuşma, düşen bir eşya bile duyuluyor. Ekibin her hatası gemiye hasar olarak dönüyor: yangın ya da su alma. Ve bu panik izleniyor: yayıncılar için hazır içerik.">
+  <div class="label">08 <i>/</i> Farkımız</div>
+  <h2>Kontrol <em>ekipte</em></h2>
+  <div class="cards c4">
+    <div class="card"><figure class="shot"><img src="media/hd_oksijen.webp" alt="Oyundan kayıt: iki pompa kolu birlikte basılı tutuluyor"><figcaption>İKİ KİŞİ</figcaption></figure>
+      <div class="k">OKSİJEN BASINCI</div><h3>İkisi birden, yoksa hiç</h3><p>Basınç durmadan yükselir. İki oyuncu iki pompayı aynı anda basılı tutar; biri bırakırsa boşaltma durur.</p></div>
+    <div class="card"><figure class="shot"><img src="media/kapsam/hd_torpido.webp" alt="Oyundan kayıt: torpido ateşleme"><figcaption>İKİ ODA</figcaption></figure>
+      <div class="k">TORPİDO ATIŞI</div><h3>Biri görür, öbürü vurur</h3><p>Radar odası hedefin karesini söyler, torpido odası nişan alıp ateşler. Vuruş ancak iki oda konuşursa olur.</p></div>
+    <div class="card"><figure class="shot"><canvas data-anim="isinma" width="480" height="270" aria-label="Dizel motor ısısı animasyonu"></canvas><figcaption>ÜÇ KİŞİ</figcaption></figure>
+      <div class="k">DİZEL MOTOR</div><h3>Aynı ritimde</h3><p>Motor çalıştıkça ısınır, ibre kırmızıya geçer. Soğutmak için üç oyuncu aynı ritimle pompalara basar.</p></div>
+    <div class="card"><figure class="shot"><canvas data-anim="sessizlik" width="480" height="270" aria-label="Sessiz seyir animasyonu"></canvas><figcaption>DÖRT KİŞİ</figcaption></figure>
+      <div class="k">SESSİZ SEYİR</div><h3>Herkes susar</h3><p>Kaptan “Sessizlik!” der; fanlar ve motor kapanır, herkes yerinde durur. Fark edilen gemiye derinlik bombası atılır.</p></div>
+  </div>
+  <p class="quote q2"><b>Hatanın bedeli:</b> torpido ya da bomba isabeti bir odada yangın ya da su alma başlatır. Ekip elindeki işi bırakıp hasarı kontrol altına alır; bir oda tamamen yanar ya da suyla dolarsa gemi batar.</p>
+  <p class="quote q1"><b>Panik izlenir:</b> dört kişinin ayrı odalardan birbirine seslendiği her an, yayın ve kısa video için hazır içerik.</p>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
   <div class="foot"><span>FARKIMIZ</span><span class="num"></span></div>
+</section>
+
+<!-- ============ OPERASYONLAR ============ -->
+<section class="slide s-ops" data-title="Operasyonlar" data-note="Steam sürümünde oyun operasyonlardan oluşuyor. Operasyon, kendi haritası, hedefi ve açılış sinematiği olan bir görev demek. Ekip, odalar ve görevler aynı kalıyor; değişen, ekibin altında çalıştığı baskı. Sağdaki düğmelerle operasyonlar arasında geçebilirsin, animasyon o operasyonun akışını adım adım gösteriyor. Birincisi Kaçış: jam'deki bölümün genişletilmiş hâli; çalınan sonar mayınlı bir kanyondan Sovyet sularına götürülüyor ve oyuncular gemiyi burada öğreniyor. İkincisi Av: hedef bir Amerikan uçak gemisi; ekip düşman gemilerinin arasından fark edilmeden geçip ateş ediyor ve kaçıyor. Üçüncüsü Buz Altı: Arktik'te buzun altında yüzeye çıkılamıyor, oksijen doluyor ve bir Amerikan denizaltısı dinliyor. Operasyonlar sırayla açılıyor.">
+  <div class="s-head">
+    <div class="label">09 <i>/</i> Operasyonlar</div>
+    <h2>Aynı ekip,<br><em>farklı baskı</em></h2>
+  </div>
+  <figure class="shot opv"><canvas id="opcv" width="960" height="460" aria-label="Operasyon akışı animasyonu"></canvas><figcaption>OPERASYON AKIŞI</figcaption></figure>
+  <div class="txt">
+    <p class="lead">Her operasyon ayrı bir harita, hedef ve açılış sinematiğiyle gelir. Ekip, odalar ve görevler aynı kalır; değişen, ekibin çalıştığı baskıdır. Operasyonlar sırayla açılır: Kaçış bitince Av, Av bitince Buz Altı.</p>
+    <div class="optabs"><button data-op="kacis" class="on">Kaçış</button><button data-op="av">Av</button><button data-op="buzalti">Buz Altı</button></div>
+    <div id="opinfo"></div>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>OPERASYONLAR</span><span class="num"></span></div>
 </section>
 
 <!-- ============ 07 · GÖRSEL KİMLİK ============ -->
 <section class="slide s-art" data-title="Görsel kimlik" data-note="Görsel dil retro, PS1 tarzı: az poligon, filtresiz doku, fosfor ekranlar, film greni ve 22 kHz ses. Hem bir kimlik hem de küçük bir ekiple üretilebilir bir dil. Denizaltı Amerikalıların, mürettebat Sovyet: dolapta Amerikan bayrağı, duvarda Mayıs 1985 takvimi. Ekranda neredeyse hiç HUD yok; arayüz kabinin içinde. Ana menü de gizli bir Sovyet dosyası gibi. Sağ altta geminin renkleri: her çiftte oyundaki renk ve yanında 1980'lerdeki karşılığı, RGB kodlarıyla.">
   <div class="left">
-    <div class="label">06 <i>/</i> Görsel kimlik</div>
+    <div class="label">10 <i>/</i> Görsel kimlik</div>
     <h2>PS1 ruhu,<br><em>1985</em> kabini</h2>
     <ul class="list">
       <li><b>Retro PS1 dili.</b> Az poligon, filtresiz doku, köşe titremesi gibi detaylarla kasvetli soğuk savaş dönemini yansıtmak istedik.</li>
@@ -544,19 +686,19 @@ a.flink:hover{color:var(--red)}
   <div class="foot"><span>GÖRSEL KİMLİK</span><span class="num"></span></div>
 </section>
 
-<!-- ============ 08 · KİTLE ============ -->
-<section class="slide s-market" data-title="Kitle" data-note="Kimin için: arkadaşıyla akşam kısa bir tur arayan ikililer; iletişim kaosunu izleyiciye sunan yayıncılar; el kitabı ve şifrelerle fiziksel bulmaca seven kaçış odası oyuncuları. Neden şimdi: arkadaşla oynanan iletişim oyunları yayıncılar sayesinde görünür oldu. (Pazar verisi eklendiyse burada söyle.)">
-  <div class="label">07 <i>/</i> Kitle</div>
+<!-- ============ KİTLE ============ -->
+<section class="slide s-market" data-title="Kitle" data-note="Kimin için: birincisi arkadaş grupları. Sesli sohbette buluşan, bir akşam birlikte oynayacak co-op oyunu arayan üç dört kişilik gruplar; gemide herkesin bir işi olduğu için kimse izleyici kalmıyor. İkincisi yayıncılar: dört kişinin ayrı odalardan birbirine bağırması, panik ve kahkaha izlenen içerik, kısa videoya kendiliğinden dönüşüyor. Üçüncüsü atmosfer ve bulmaca sevenler: Sovyet teması, tebeşir tablo, kadranlar, el ile çözülen fiziksel bulmacalar. Neden şimdi: arkadaşla oynanan, iletişime dayalı co-op oyunlar yayıncılar sayesinde geniş kitlelere ulaştı ve bu türün en çok satanları da dört kişilik.">
+  <div class="label">11 <i>/</i> Kitle</div>
   <h2>Kimin <em>için?</em></h2>
   <div class="cards">
-    <div class="card"><div class="k">01 · İKİLİLER</div><h3>Arkadaşıyla oynayanlar</h3><p>Sesli sohbette buluşan, bir akşam kısa ve yoğun bir tur arayan iki arkadaş.</p></div>
-    <div class="card"><div class="k">02 · YAYINCILAR</div><h3>İçerik üreticileri</h3><p>Bağırma, panik, kahkaha: iletişim kaosu izlenir, kısa videoya kendiliğinden döner.</p></div>
-    <div class="card"><div class="k">03 · BULMACACILAR</div><h3>Atmosfer sevenler</h3><p>Sovyetler Birliği teması,&nbsp; tebeşir tablo, sigorta notu: dokunulan, fiziksel bulmacalar vs. ile tam olarak atmosferi yakalamak isteyenler.</p></div>
+    <div class="card"><div class="k">01 · ARKADAŞ GRUPLARI</div><h3>Dört kişilik ekipler</h3><p>Sesli sohbette buluşan, bir akşam birlikte oynayacak co-op oyunu arayan arkadaşlar. Gemide herkesin bir işi var; kimse izleyici kalmaz.</p></div>
+    <div class="card"><div class="k">02 · YAYINCILAR</div><h3>İçerik üreticileri</h3><p>Ayrı odalardan bağırma, panik, kahkaha: iletişim kaosu izlenir, kısa videoya kendiliğinden döner.</p></div>
+    <div class="card"><div class="k">03 · BULMACACILAR</div><h3>Atmosfer sevenler</h3><p>Sovyetler Birliği teması, tebeşir tablo, kadranlar ve elle çözülen fiziksel bulmacalarla atmosferi yaşamak isteyenler.</p></div>
   </div>
   <div class="why">
     <b>NEDEN ŞİMDİ</b>
     <div>
-      <p>Arkadaşla oynanan, iletişime dayalı co-op oyunlar yayıncılar sayesinde geniş kitlelere ulaştı. Project Silent bu kitleye tanıdık bir his, yeni bir mekân ve kısa bir tur sunar. Hem mekaniksel hem de atmosfer olarak ilgi çekici bir oyundur.</p>
+      <p>Arkadaşla oynanan, iletişime dayalı co-op oyunlar yayıncılar sayesinde geniş kitlelere ulaştı ve türün en çok satanları dört kişilik ekiplerle oynanıyor. Project Silent bu kitleye tanıdık bir his, yeni bir mekân ve Soğuk Savaş atmosferi sunar.</p>
       <p class="data" data-fill-row=""><span data-fill="pazar" data-label="PAZAR VERİSİ / HEDEF WISHLIST"></span></p>
     </div>
   </div>
@@ -566,7 +708,7 @@ a.flink:hover{color:var(--red)}
 
 <!-- ============ PAZAR VERİSİ ============ -->
 <section class="slide s-sales" data-title="Pazar verisi" data-note="Benzer oyunlar ne sattı: Keep Talking geliştiricisine göre 200 binin üstünde. We Were Here serisi ilk oyunu ücretsiz verip 20 milyonun üstünde oyuncuya ulaştı. Iron Lung tek geliştiricinin kısa denizaltı korkusu, tahminen 200-500 bin. Barotrauma 3 milyonun üstünde. Lethal Company tahminen 10 milyon civarı. Content Warning ilk gün ücretsizdi: 6,2 milyon kişi aldı, sonra iki ayda 2,2 milyon sattı. PEAK bir aylık game jam'den çıktı ve ilk ayında 5 milyonu geçti. Ortak nokta: 5-10 dolar, arkadaşla kısa turlar, yayıncı videoları. (T yazanlar üçüncü taraf tahmini; resmî sayı değil.)">
-  <div class="label">08 <i>/</i> Pazar</div>
+  <div class="label">12 <i>/</i> Pazar</div>
   <h2>Benzer oyunlar <em>ne sattı?</em></h2>
   <div class="salesbox">
   <table class="sales">
@@ -588,11 +730,11 @@ a.flink:hover{color:var(--red)}
   <div class="foot"><span>PAZAR</span><span class="num"></span></div>
 </section>
 
-<!-- ============ 10 · DURUM ============ -->
-<section class="slide s-status" data-title="Bugün nerede" data-note="Bugün elimizde oynanabilir bir dikey dilim var. Steam üzerinden iki kişi online oynanıyor: davet et, katıl. Bütün istasyonlar çalışıyor, el kitabı, sesli eğitim, sinematik intro ve iki son hazır. Henüz olmayanlar: Steam mağaza sayfası (şu an Valve'ın test uygulamasıyla çalışıyoruz), İngilizce dil ve tam oyun içeriği. Teknik olarak Unity 6, URP, Mirror ve Steamworks; kararlar host'ta veriliyor. Kare süresi kazancı için sayı verme; sadece culling oranını söyle.">
+<!-- ============ BUGÜN ============ -->
+<section class="slide s-status" data-title="Bugün nerede" data-note="Bugün elimizde jam birincisi olan, oynanabilir bir sürüm var. Steam üzerinden iki kişi online oynanıyor: davet et, katıl. Bütün istasyonlar çalışıyor; el kitabı, telsizden sesli eğitim, sinematik intro ve iki son hazır. Bu sürüm Steam'de ücretsiz demo olarak yayımlanacak. Sırada Steam sürümünün içeriği var: dört oyuncu, altı odalı denizaltı ve yeni istasyonlar, operasyonlar ve İngilizce başta olmak üzere diğer diller. Teknik olarak Unity 6, URP, Mirror ve Steamworks kullanıyoruz; kararlar host'ta veriliyor. Kare süresi için sayı verme; sadece culling oranını söyle.">
   <div class="left">
-    <div class="label">09 <i>/</i> Bugün</div>
-    <h2>Oynanabilir <em>dikey dilim</em></h2>
+    <div class="label">13 <i>/</i> Bugün</div>
+    <h2>Jam sürümü <em>hazır</em></h2>
   </div>
   <div class="checks">
     <div>Steam üzerinden online co-op: davet et, katıl</div>
@@ -611,10 +753,11 @@ a.flink:hover{color:var(--red)}
   <div class="side">
     <figure class="shot"><img src="media/ui_ekip.jpg" alt="Oyundan kayıt: ekip terminali, Steam arkadaş listesi"><figcaption>EKİP TERMİNALİ · STEAM DAVETİ</figcaption></figure>
     <div class="todo">
-      <p class="label">SIRADA</p>
-      <div>Steam mağaza sayfası (şimdilik Valve test uygulaması)</div>
+      <p class="label">SIRADA · STEAM SÜRÜMÜ</p>
+      <div>Steam sayfası ve ücretsiz demo</div>
+      <div>Dört oyuncu, altı odalı denizaltı, yeni istasyonlar</div>
+      <div>Operasyonlar ve açılış sinematikleri</div>
       <div>İngilizce ve diğer diller</div>
-      <div>Tam oyun içeriği</div>
     </div>
   </div>
   <div class="tech">
@@ -625,113 +768,44 @@ a.flink:hover{color:var(--red)}
   <div class="foot"><span>BUGÜN</span><span class="num"></span></div>
 </section>
 
-<!-- ============ 11 · YOL HARİTASI ============ -->
-<section class="slide s-road" data-title="Yol haritası" data-note="Oyunu üç haftada tamamlıyoruz: 7 Aralık'ta tam oyun içeriği, 14 Aralık'ta cila ve dil, 21 Aralık'ta oyun yayına hazır. Yayıncıya kalan iş yayın tarafı: Ocak başında mağaza sayfası, wishlist ve ardından çıkış. Daha sonrası: 3-4 kişilik mürettebat.">
-  <div class="label">10 <i>/</i> Yol haritası</div>
-  <h2>3 haftada hazır, <em>ardından çıkış</em></h2>
+<!-- ============ YAYIN PLANI ============ -->
+<section class="slide s-road" data-title="Yayın planı" data-note="Yayın planı beş adımda. Birincisi: Steam sayfası ve ücretsiz demo. Jam sürümü hazır olduğu için bunu geliştirmeyi beklemeden açabiliyoruz; istek listesi, yani wishlist, bu andan itibaren birikmeye başlıyor. İkincisi geliştirme: en fazla iki ayda Steam sürümünün içeriği tamamlanıyor. Üçüncüsü Erken Erişim: oyun ücretli olarak satışa çıkıyor ve oyuncu geri bildirimi toplanıyor. Dördüncüsü Erken Erişim güncellemeleri: oyuncu ilgisine göre yeni operasyonlar ve yeni denizaltılar ekleniyor. Beşincisi 1.0 sürümü: 2027 yazında, Erken Erişim'de eklenen içeriklerle tam sürüm.">
+  <div class="label">14 <i>/</i> Yayın planı</div>
+  <h2>Çıkışa <em>giden yol</em></h2>
+  <p class="lead">Steam sayfası ve ücretsiz demoyla başlayan, kısa bir geliştirmenin ardından Erken Erişim’le satışa çıkan ve 1.0 sürümüyle tamamlanan plan.</p>
   <div class="road">
-    <div class="phase now"><div class="k">BUGÜN</div><h3>Dikey dilim</h3>
-      <ul><li>Tek kanyon, tüm istasyonlar</li><li>Steam’de 2 kişilik co-op</li><li>Intro, eğitim, iki son</li></ul></div>
-    <div class="phase"><div class="k">FAZ 1</div><h3>Tam oyun içeriği</h3>
-      <ul><li>Yeni kanyonlar ve görev dosyaları</li><li>Yeni arızalar: su sızıntısı, yangın, sıkışan vana</li><li>Zorluk seviyeleri</li></ul>
-      <div class="when" data-k="HEDEF TARİH" data-fill-row=""><span data-fill="faz1" data-label="TARİH"></span></div></div>
-    <div class="phase"><div class="k">FAZ 2</div><h3>Cila ve erişim</h3>
-      <ul><li>İngilizce ve diğer diller</li><li>Acil ışık ambiyansı, müzik, yeni sesler</li><li>Oyuncu testleri ve denge</li></ul>
-      <div class="when" data-k="HEDEF TARİH" data-fill-row=""><span data-fill="faz2" data-label="TARİH"></span></div></div>
-    <div class="phase ready"><div class="k">FAZ 3</div><h3>Oyun hazır</h3>
-      <ul><li>Steam’e hazır tam sürüm</li><li>Yayıncıya teslim: düğmeye basmak kalır</li></ul>
-      <div class="when" data-k="OYUN HAZIR" data-fill-row=""><span data-fill="faz3" data-label="TARİH"></span></div></div>
-    <div class="phase launch"><div class="k">YAYINCIYLA</div><h3>Mağaza ve çıkış</h3>
-      <ul><li>Mağaza sayfası: Ocak başı</li><li>Wishlist kampanyası</li><li>Steam’de çıkış</li></ul>
-      <div class="when" data-k="HEDEF ÇIKIŞ"><span class="date">ŞUBAT 2027</span></div></div>
+    <div class="phase ready"><div class="k">01 · DEMO</div><h3>Steam sayfası ve ücretsiz demo</h3>
+      <ul><li>Jam sürümü ücretsiz demo olarak yayımlanır</li><li>Steam sayfası açılır, istek listesi toplanmaya başlar</li></ul>
+      <div class="when" data-k="ZAMAN"><span class="date" data-tarih="steam_sayfasi"></span></div></div>
+    <div class="phase now"><div class="k">02 · GELİŞTİRME</div><h3>Steam sürümü</h3>
+      <ul><li>Dört oyuncu, kaptan ve mürettebat</li><li>Altı odalı denizaltı ve yeni istasyonlar</li><li>Operasyonlar ve açılış sinematikleri</li></ul>
+      <div class="when" data-k="SÜRE"><span class="date" data-tarih="gelistirme"></span></div></div>
+    <div class="phase launch"><div class="k">03 · SATIŞ</div><h3>Erken Erişim</h3>
+      <ul><li>Oyun ücretli olarak satışa sunulur</li><li>Oyuncu geri bildirimi toplanır</li></ul>
+      <div class="when" data-k="ÇIKIŞ"><span class="date" data-tarih="erken_erisim"></span></div></div>
+    <div class="phase"><div class="k">04 · GÜNCELLEMELER</div><h3>Erken Erişim güncellemeleri</h3>
+      <ul><li>Oyuncu ilgisine göre yeni operasyonlar</li><li>Yeni denizaltılar</li></ul>
+      <div class="when" data-k="SÜRE"><span class="date" data-tarih="ea_sureci"></span></div></div>
+    <div class="phase launch"><div class="k">05 · TAM SÜRÜM</div><h3>1.0 sürümü</h3>
+      <ul><li>Erken Erişim’de eklenen içeriklerle tam sürüm</li></ul>
+      <div class="when" data-k="ÇIKIŞ"><span class="date" data-tarih="surum_1"></span></div></div>
   </div>
-  <p class="later"><b>Sonrası:</b> 3–4 kişilik mürettebat ve yeni istasyonlar (makine dairesi, balast).</p>
+  <p class="later"><b>Demo önce açılır:</b> jam sürümü hazır olduğu için Steam sayfası ve demo geliştirmeyi beklemez; istek listesi geliştirme boyunca birikir.</p>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
-  <div class="foot"><span>YOL HARİTASI</span><span class="num"></span></div>
+  <div class="foot"><span>YAYIN PLANI</span><span class="num"></span></div>
 </section>
 
-<!-- ============ 12 · EKİP ============ -->
-<section class="slide s-team" data-title="Ekip" data-note="Biz Solark Studio, dört kişiyiz. Serhat sesler; Sefa arayüz ve oyun kodu; Mahmut Berk 3D ve bölüm tasarımı; Turan ana yazılım. Gördüğünüz dikey dilimi yaklaşık 48 saatte ürettik ve 41PlayLab Jam'de birinci olduk.">
-  <div class="label">11 <i>/</i> Ekip</div>
-  <h2 lang="en">Solark <em>Studio</em></h2>
-  <div class="studio"><img src="media/logo_solark.png" alt="Solark Studio logosu"></div>
-  <div class="team">
-    <div class="member"><figure class="shot"><img src="media/ekip_2_portre.webp" alt="Serhat Can Bakır portresi"></figure><h3>Serhat Can Bakır</h3><span>SES SANATÇISI</span></div>
-    <div class="member"><figure class="shot"><img src="media/ekip_1.webp" alt="Sefa Selim Tura portresi"></figure><h3>Sefa Selim Tura</h3><span>UI/UX · GAME DEVELOPER</span></div>
-    <div class="member"><figure class="shot"><img src="media/ekip_3.webp" alt="Mahmut Berk Yaman portresi"></figure><h3>Mahmut Berk Yaman</h3><span>3D ARTIST · LEVEL DESIGNER</span></div>
-    <div class="member"><figure class="shot"><img src="media/ekip_4.webp" alt="Turan Akgün portresi"></figure><h3>Turan Akgün</h3><span>MAIN DEVELOPER</span></div>
-  </div>
-  <p class="proof"><b>Dört kişilik çekirdek ekip.</b> Bu dikey dilimi yaklaşık 48 saatte ürettik ve <b>41PlayLab Jam’de birinci olduk.</b></p>
-  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
-  <div class="foot"><span>EKİP</span><span class="num"></span></div>
-</section>
-
-<!-- ============ 13 · STEAM SÜRÜMÜ + İŞ MODELİ ============ -->
-<section class="slide s-ask s-biz" data-title="Steam sürümü ve iş modeli" data-note="Burada bugünkü dikey dilimi değil, Steam'e çıkacak sürümü anlatıyoruz: yeni kanyonlar ve görev dosyaları, yeni arızalar, zorluk seviyeleri, atmosfer ve dil desteği. İş modeli: Steam'de tek seferlik satın alma. Fiyatı 2-5 dolar arası düşünüyoruz; benzer oyunlar 5-10 dolar bandında ve 10 doların altındaki oyunlar wishlist'i satışa daha iyi çeviriyor. Çıkışı Şubat 2027'ye planlıyoruz. Wishlist: lansmandan önce en az 7 bin, hedefimiz 25 bin. Benzer oyunlarda ilk hafta satışı wishlist sayısının yaklaşık 0,15-0,2 katı; yani 25 binle ilk hafta 3.750 ile 5.000 arası satış bekleriz.">
-  <div class="col c1">
-    <div class="label">12 <i>/</i> Steam sürümü</div>
-    <h2>Steam’e <em>çıkacak oyun</em></h2>
-    <div class="facts">
-      <div><b>TÜR</b><span>2 kişilik online co-op · bulmaca · gerilim</span></div>
-      <div><b>TUR</b><span>7–10 dakika, tekrar tekrar oynanır</span></div>
-      <div><b>İÇERİK</b><span>Yeni kanyonlar ve görev dosyaları</span></div>
-      <div><b>ARIZALAR</b><span>Mevcutlara ek: su sızıntısı, yangın, sıkışan vana</span></div>
-      <div><b>ZORLUK</b><span>Zorluk seviyeleri</span></div>
-      <div><b>ATMOSFER</b><span>Acil ışık ambiyansı, müzik, yeni sesler</span></div>
-      <div><b>DİL</b><span>Türkçe, İngilizce ve diğer diller</span></div>
-    </div>
-  </div>
-  <div class="col c2">
-    <div class="label">İş modeli</div>
-    <h2>Satış</h2>
-    <div class="facts">
-      <div data-fill-row=""><b>PLATFORM</b><span data-fill="platform" data-label="PLATFORM"></span></div>
-      <div data-fill-row=""><b>SATIŞ MODELİ</b><span data-fill="model" data-label="SATIŞ MODELİ"></span></div>
-      <div data-fill-row=""><b>FİYAT</b><span data-fill="fiyat" data-label="FİYAT"></span></div>
-      <div data-fill-row=""><b>ÇIKIŞ</b><span data-fill="cikis" data-label="ÇIKIŞ HEDEFİ"></span></div>
-    </div>
-    <div class="wl">
-      <div class="k">WISHLIST HEDEFİ</div>
-      <table>
-        <thead><tr><th>LANSMANDA WISHLIST</th><th>İLK HAFTA SATIŞ (TAHMİN)</th></tr></thead>
-        <tbody>
-          <tr><td><b>7.000</b>alt sınır</td><td>~1.000–1.400</td></tr>
-          <tr><td><b>25.000</b>hedef</td><td>~3.750–5.000</td></tr>
-        </tbody>
-      </table>
-      <p>Alt sınır: Chris Zukowski (How To Market A Game). Dönüşüm: ilk hafta satış ≈ wishlist × 0,15–0,2 (GameDiscoverCo medyanları); 10 $ üstü oyunlarda medyan 0,10×.</p>
-    </div>
-  </div>
-  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
-  <div class="foot"><span>STEAM SÜRÜMÜ VE İŞ MODELİ</span><span class="num"></span></div>
-</section>
-
-<!-- ============ 14 · TALEP ============ -->
-<section class="slide s-ask2" data-title="Talep" data-note="Oyun 21 Aralık'ta hazır olacak; geliştirme bizde. Bir yayıncı ortağı arıyoruz, yani publishing tarafı için: pazarlama ve topluluk, Steam sayfası ve wishlist kampanyası, çok oyunculu QA ve lokalizasyon. Biz oynanabilir bir build, net bir yol haritası ve hızlı üreten bir ekip getiriyoruz.">
-  <div class="label">13 <i>/</i> Talep</div>
-  <h2>Yayıncı <em>ortağı</em> arıyoruz</h2>
-  <p class="ready"><b>Oyun 21 Aralık 2026’da hazır.</b> Sizden beklediğimiz yayın tarafı: mağaza sayfası, wishlist ve Şubat 2027 çıkışı.</p>
-  <div class="need">
-      <div class="card"><div class="k">01</div><h3>Pazarlama ve topluluk</h3><p>Fragman, yayıncı ve içerik üreticisi ağı, sosyal medya.</p></div>
-      <div class="card"><div class="k">02</div><h3>Steam yayını</h3><p>Mağaza sayfası, wishlist kampanyası ve lansman planı.</p></div>
-      <div class="card"><div class="k">03</div><h3>QA</h3><p>Çok oyunculu ve ağ testleri, farklı donanımlar.</p></div>
-      <div class="card"><div class="k">04</div><h3>Lokalizasyon</h3><p>İngilizce ve diğer diller: arayüz, altyazı.</p></div>
-  </div>
-  <p class="give"><b>BİZDEN</b>Oynanabilir bir build, net bir yol haritası ve hızlı üreten dört kişilik bir ekip.</p>
-  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
-  <div class="foot"><span>TALEP</span><span class="num"></span></div>
-</section>
-
-<!-- ============ 14 · KAPANIŞ ============ -->
-<section class="slide s-end" data-title="Teşekkürler" data-note="Teşekkürler. Build'i sizinle birlikte oynamak isteriz. Sorular?">
+<!-- ============ KAPANIŞ ============ -->
+<section class="slide s-end" data-title="Teşekkürler" data-note="Teşekkürler. Jam sürümü bugün oynanabilir durumda; bağlantısı burada. Birlikte oynamak isteriz. Sorular?">
   <figure class="logo"><img src="media/logo_acilis.png" alt="Solark Studio ve Project Silent logosu"></figure>
   <h2>Teşekkürler<small>СПАСИБО · ДЕЛО ЗАКРЫТО</small></h2>
   <div class="contact">
     <div data-fill-row=""><b>İLETİŞİM</b><span data-fill="iletisim" data-label="E-POSTA / İLETİŞİM"></span></div>
-    <div data-fill-row=""><b>OYNANABİLİR BUILD</b><span data-fill="build" data-label="BUILD BAĞLANTISI"></span></div>
+    <div data-fill-row=""><b>OYNANABİLİR JAM SÜRÜMÜ</b><span data-fill="build" data-label="BUILD BAĞLANTISI"></span></div>
   </div>
   <div class="foot"><span>SOLARK STUDIO · PROJECT SILENT</span><span class="num"></span></div>
 </section>
+
 
 </div>
 
@@ -740,22 +814,18 @@ a.flink:hover{color:var(--red)}
 <div id="theater"><video playsinline="" preload="none" controls=""></video><div class="skip">ESC: KAPAT · BOŞLUK: OYNAT / DURAKLAT</div></div>
 <div id="rotate">TELEFONU YAN ÇEVİR</div>
 
+<script src="gemi_anim.js?v=2612032100"></script>
+<script src="ops_anim.js?v=2612032100"></script>
+<script src="ekip_anim.js?v=2612032100"></script>
 <script>
 /* =====================================================================
    DOLDURULACAK ALANLAR — buraya yazın. Boş ('') kalan alan:
    hazırlık modunda kesik çizgili kutu, sunum modunda (P) gizli.
    ===================================================================== */
 const FILL={
-  platform:'STEAM',   // örn. 'PC (Steam)'
-  model:'Premium · tek seferlik satın alma',      // örn. 'Premium, tek seferlik satın alma'
-  fiyat:'2–5 $',      // örn. '…'
-  cikis:'Steam · Şubat 2027 (oyun 21.12.2026’da hazır)',      // örn. '2027 Q…'
-  pazar:'PEAK, Lethal Company ve R.E.P.O. gibi 8–10 $’lık arkadaşla oynanan co-op oyunlar milyonlarca kopya sattı (tahmin). Ayrıntı: Pazar sayfası.',      // pazar verisi ya da hedef wishlist cümlesi
-  faz1:'7/12/2026',       // Faz 1 tarihi
-  faz2:'14/12/2026',       // Faz 2 tarihi
-  faz3:'21/12/2026',       // Faz 3 (lansman) tarihi
+  pazar:'PEAK, Lethal Company ve R.E.P.O. gibi 8–10 $’lık, dört kişiye kadar arkadaşla oynanan co-op oyunlar milyonlarca kopya sattı (tahmin). Ayrıntı: Pazar sayfası.',
   iletisim:'solarkstudio@gmail.com',   // iletişim e-postası
-  build:'https://xoronex.itch.io/project-silent'       // oynanabilir build bağlantısı
+  build:'https://xoronex.itch.io/project-silent'       // oynanabilir jam sürümü
 };
 
 const stage=document.getElementById('stage');
@@ -792,7 +862,7 @@ function show(n,dir){
   n=Math.max(0,Math.min(N-1,n));if(n===cur&&slides[n].classList.contains('on'))return;
   slides.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('prev',i<n);});
   cur=n;tSlide=Date.now();progress.style.width=((cur+1)/N*100)+'%';
-  history.replaceState(null,'','#'+(cur+1));post();
+  history.replaceState(null,'','#'+(cur+1));post();onSlide();
 }
 function go(d){if(stopVideo())return;if(t0===null&&d>0)t0=Date.now();show(cur+d);}
 
@@ -834,7 +904,7 @@ setInterval(post,1000);
 function openNotes(){notes=window.open('','psPitchNotes','width=900,height=620');
   if(!notes){say('NOT PENCERESİ AÇILAMADI (AÇILIR PENCERE ENGELİ)');return;}
   notes.document.open();notes.document.write(NOTES_HTML);notes.document.close();setTimeout(post,400);}
-addEventListener('message',e=>{const m=e.data;if(!m||!m.psCmd)return;
+addEventListener('message',e=>{const m=e.data;if(m&&m.deckKey){go(/Right|Down/.test(m.deckKey)?1:-1);return;}if(!m||!m.psCmd)return;
   if(m.psCmd==='next')go(1);else if(m.psCmd==='prev')go(-1);else if(m.psCmd==='video'){if(!stopVideo())playHere();}else post();});
 
 /* tuşlar */
@@ -857,7 +927,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('click',e=>{
   if(theater.contains(e.target))return;
-  if(e.target.closest&&e.target.closest('a[href]'))return;                // bağlantıya tıklamak sayfa çevirmez
+  if(e.target.closest&&e.target.closest('a[href],button,canvas,iframe,input,.gal,.optabs'))return;  // bağlantı ve kontroller sayfa çevirmez                // bağlantıya tıklamak sayfa çevirmez
   if(e.target.closest('[data-video]')&&slides[cur].contains(e.target)){playHere();return;}
   go(e.clientX<innerWidth*0.3&&cur>0?-1:1);});
 let tx=null;
@@ -865,10 +935,85 @@ addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
 addEventListener('touchend',e=>{if(tx===null||theater.classList.contains('on')){tx=null;return;}const dx=e.changedTouches[0].clientX-tx;tx=null;
   if(Math.abs(dx)>40)go(dx<0?1:-1);},{passive:true});
 
+/* ---------- Steam sürümü slaytları: galeri, operasyonlar, ekip animasyonu, 3D plan, tarihler ---------- */
+const $id=id=>document.getElementById(id);
+
+/* 3D plan: slayt ilk açıldığında yüklenir */
+function lazyFrames(){slides[cur].querySelectorAll('iframe[data-src]').forEach(f=>{if(!f.getAttribute('src'))f.src=f.dataset.src;});}
+
+/* operasyonlar */
+const OPINFO={kacis:{t:"Operasyon 1 · Kaçış",d:"Jam sürümündeki bölümün genişletilmiş hâli. Ekip çalınan Amerikan sonarını Sovyet sularına götürür: mayınlı bir kanyondan geçilir, arızalar art arda gelir, Amerikan torpidoları savuşturulur. Oyuncular gemiyi ve odaları bu operasyonda öğrenir.",s:["Çalınan sonarla yola çık","Kanyondan geç: arızaları düzelt, torpidolardan kaç","Sovyet sularına ulaş"]},
+ av:{t:"Operasyon 2 · Av",d:"Kaçış bitince açılır. Hedef bir Amerikan uçak gemisi. Ekip düşman gemilerinin arasından fark edilmeden geçer; sessiz seyir burada asıl sınavını verir. Radar odası hedefin karesini bulur, torpido odası ateşler, ardından gemi tam hızla açık denize kaçar.",s:["Amerikan gemilerinin arasından sessizce geç","Uçak gemisi radarda belirir","Radar kareyi söyler, torpido ateşlenir","Tam hızla açık denize kaç, izini kaybettir"]},
+ buzalti:{t:"Operasyon 3 · Buz Altı",d:"Av bitince açılır. Arktik'te buzun altındaki Sovyet üssüne gizli bir yük götürülür. Buzun altında yüzeye çıkılamaz ve oksijen basıncı sürekli yükselir; üstelik bir Amerikan denizaltısı dinlemededir. Ekip hava ile sessizlik arasında denge kurar.",s:["Buzun altına gir: yüzeye çıkılamaz, oksijen dolar","Buz açıklığında hava tazele","Amerikan denizaltısı dinliyor: sessizlik, fanlar kapalı","Üsse var, buzu kırıp yüzeye çık"]}};
+let op='kacis',opT0=performance.now();
+const opcv=$id('opcv'),opx=opcv.getContext('2d');
+function opRender(){const o=OPINFO[op];$id('opinfo').innerHTML=`<h4>${o.t}</h4><p>${o.d}</p><ol>${o.s.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+  document.querySelectorAll('.optabs button').forEach(b=>b.classList.toggle('on',b.dataset.op===op));}
+document.querySelectorAll('.optabs button').forEach(b=>b.onclick=()=>{op=b.dataset.op;opT0=performance.now();opRender();});
+opRender();
+
+/* görevler galerisi: jam'den taşınanlar önce/sonra, yeni istasyonlar */
+const GAL=[{a:"sigorta",t:"Sigorta kutusu",r:"ELEKTRİK ODASI",j:"media/kapsam/hd_sigorta.webp",d:"Jam'deki sigorta panosu aynen elektrik odasına taşınır. Elektrik kesintisi zorunlu bir olaydır: yaklaşık 4 dakikada bir gemide ışıklar söner."},
+ {a:"kablo",t:"Dümen kabloları",r:"ELEKTRİK ODASI",j:"media/kapsam/hd_kablo.webp",d:"Jam'deki dümen elektriği (kablo bulmacası) aynen elektrik odasına taşınır. Arızada direksiyon kilitlenir."},
+ {a:"oksijen",t:"Oksijen basıncı",r:"YATAKHANE",j:"media/kapsam/hd_oksijen.webp",d:"Jam'deki oksijen basınç istasyonu yatakhaneye taşınır. Basınç kendi kendine sürekli dolar."},
+ {a:"radar",t:"Radyo ve sonar şifresi",r:"RADAR ODASI",j:"media/kapsam/hd_frekans.webp",d:"Jam'deki radyo ve sonar şifresi aynen radar odasına taşınır. Radar düşman gemilerinin yerini gösterir; açmak için önce Amerikan sonarının şifresi çözülür."},
+ {a:"atesh",t:"Torpido ateşleme",r:"TORPİDO ODASI",j:"media/kapsam/hd_torpido.webp",d:"Radar odası düşmanın yerini görür ama nişangâhı yoktur. Torpido odasının nişangâhı vardır ama düşmanı göremez. Vuruş ancak iki oda konuşursa olur."},
+ {a:"karsi",t:"Karşı torpido",r:"TORPİDO ODASI",j:"media/torpido_imha.webp",d:"Bize atılan torpidolar radarda kırmızı görünür. Torpido odasındaki joystick ile güdümlü karşı torpido atılır."},
+ {a:"harita",t:"3D seyir haritası",r:"KAPTAN ODASI",j:null,d:"Kaptan odasındaki masada denizin 3D modeli durur. Sonar her dalga attığında harita aydınlanır."},
+ {a:"pano",t:"Arıza panosu",r:"KAPTAN ODASI",j:null,d:"Her odanın panoda bir lambası vardır. Bir odada arıza çıkınca o odanın lambası kırmızı yanıp söner."},
+ {a:"otopilot",t:"Otopilot",r:"KAPTAN ODASI",j:null,d:"Gelişmiş bir otopilot gemiyi kısa süre için doğru yöne kendisi götürür. Böylece kaptan da arada başka işlere katılabilir."},
+ {a:"boru",t:"Konuşma boruları",r:"KAPTAN ODASI",j:null,d:"İki çeşit ses vardır. 80'lerin denizaltılarındaki haberleşmeyi oynanabilir biçimde yansıtır."},
+ {a:"mayin",t:"Sonar ile mayın tespiti",r:"RADAR ODASI",j:null,d:"Radar odasında sonar da vardır. Sonarcı yol üzerindeki mayınları bulup işaretler."},
+ {a:"fan",t:"Havalandırma fanları",r:"YATAKHANE",j:null,d:"Yatakhanedeki fanlar gemiye hava verir ama gürültü yapar. Açık kalırsa sessizliği bozar, kapalı kalırsa oksijen tehlikeye girer."},
+ {a:"yakit",t:"Yakıt hattı",r:"MOTOR VE AKÜ",j:null,d:"Gemi hareket etmek için yakıt kullanır. Motor durursa gemi de durur."},
+ {a:"aku",t:"Akü",r:"MOTOR VE AKÜ",j:null,d:"Akü bozulursa motor hızının yarısını kaybeder."},
+ {a:"isinma",t:"Dizel motor ısısı",r:"MOTOR VE AKÜ",j:null,d:"Motor çalıştıkça ısınır. Blok kızarır, buhar tüter, ibre sarıdan kırmızıya geçer."},
+ {a:"sessizlik",t:"Sessiz seyir",r:"GEMİ GENELİ",j:null,d:"Yolda bazı düşman gemileri tam üstümüzden geçer. Geminin dinleme alanı 3D haritada turuncu görünür. Gemideki her ses sayılır."},
+ {a:"hasar",t:"Yangın, su alma, batma",r:"GEMİ GENELİ",j:null,d:"Bunlar bulmaca değildir; ekibin hatalarının cezası olarak çıkan, herkesin yapabileceği küçük işlerdir."}];
+let gi=0,gg='',gTimer=null;
+const gview=$id('gview'),gsel=$id('gsel'),GSEG=[...document.querySelectorAll('.gseg button')],galSlide=gview.closest('.slide');
+GSEG.forEach(b=>b.onclick=()=>{gal(GAL.findIndex(g=>!!g.j===(b.dataset.g==='j')));galTimer(true);});
+function gal(i){gi=(i+GAL.length)%GAL.length;const g=GAL[gi],grp=g.j?'j':'n';
+  if(grp!==gg){gg=grp;GSEG.forEach(b=>b.classList.toggle('on',b.dataset.g===gg));gsel.innerHTML='';
+    GAL.forEach((q,j)=>{if(!!q.j!==(gg==='j'))return;const b=document.createElement('button');b.textContent=q.t;b.dataset.i=j;b.onclick=()=>{gal(j);galTimer(true);};gsel.appendChild(b);});}
+  [...gsel.children].forEach(b=>b.classList.toggle('on',+b.dataset.i===gi));
+  gview.innerHTML=g.j?`<div><span>ÖNCE · JAM SÜRÜMÜ</span><img src="${g.j}" alt="${g.t}, jam sürümü"></div><em>→</em><div><span class="s">SONRA · STEAM SÜRÜMÜ</span><canvas data-anim="${g.a}" width="480" height="270"></canvas></div>`
+                     :`<div><span class="s">STEAM SÜRÜMÜ</span><canvas data-anim="${g.a}" width="480" height="270"></canvas></div>`;
+  $id('gtitle').innerHTML=`${g.t}<small>${g.r}</small>`;$id('gdesc').textContent=g.d;}
+function galTimer(reset){const on=slides[cur]===galSlide;
+  if(gTimer&&(!on||reset)){clearInterval(gTimer);gTimer=null;}
+  if(on&&!gTimer)gTimer=setInterval(()=>gal(gi+1),8000);}
+gal(0);
+
+/* ekip animasyonu: durdur / oynat, alttaki adımlara tıkla */
+let ekT=0,ekLast=performance.now(),ekPlay=true;
+const ekc=$id('ekcv'),ekx=ekc.getContext('2d'),ekBtn=$id('ekPlay'),ES=window.EKIP_STEPS;
+function ekToggle(v){ekPlay=v===undefined?!ekPlay:v;ekBtn.textContent=ekPlay?'❚❚ DURDUR':'▶ OYNAT';}
+ekBtn.addEventListener('click',()=>ekToggle());
+ekc.addEventListener('click',e=>{const r=ekc.getBoundingClientRect(),px=(e.clientX-r.left)*ES.W/r.width,py=(e.clientY-r.top)*ES.H/r.height;
+  if(py>ES.H-ES.barH){const j=Math.max(0,Math.min(ES.n-1,Math.floor((px-20)/((ES.W-40)/ES.n))));ekT=ekPlay?ES.start[j]+.01:ES.still[j];}else ekToggle();});
+
+/* tek animasyon döngüsü: yalnızca açık slayttaki tuvaller çizilir */
+let animSlide=-1,animT0=0;
+function frame(n){const s=slides[cur];
+  if(animSlide!==cur){animSlide=cur;animT0=n;ekT=0;opT0=n;}
+  s.querySelectorAll('canvas[data-anim]').forEach(c=>{const x=c._x||(c._x=c.getContext('2d'));if(!c._t0)c._t0=n;window.ANIM[c.dataset.anim](x,(n-c._t0)/1000);});
+  if(s.contains(ekc)){if(ekPlay)ekT+=(n-ekLast)/1000;window.EKIP(ekx,ekT);}
+  if(s.contains(opcv)){const i=window.OPS[op](opx,(n-opT0)/1000);document.querySelectorAll('#opinfo li').forEach((l,j)=>l.classList.toggle('on',j===i));}
+  ekLast=n;requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+
+/* yayın planı tarihleri: tarihler.json (Steam kapsamı sunumundaki DÜZENLE ile değişir) */
+fetch('tarihler.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{
+  document.querySelectorAll('[data-tarih]').forEach(el=>{const v=((d||{})[el.dataset.tarih]||'').trim();el.textContent=v;el.closest('.when').style.display=v?'':'none';});});
+
+function onSlide(){lazyFrames();galTimer();}
+
 applyMode();
 const h=parseInt(location.hash.slice(1),10);show(h>=1&&h<=N?h-1:0);
 </script>
-<script src="sunum.js" defer></script>
+<script src="sunum.js?v=2612032100" defer></script>
+<script src="editor.js?v=2612032100" defer="" data-root=".slide" data-notes=".slide" data-upload="https://github.com/mbyaman/project-silent-steam/upload/main"></script>
 
 
 </body></html>
