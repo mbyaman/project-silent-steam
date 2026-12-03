@@ -149,6 +149,51 @@ body.emb #ed{display:none}
 #nav button{font:16px "Segoe UI";background:var(--pan);color:var(--tx);border:1px solid var(--line);width:36px;height:30px;cursor:pointer;border-radius:3px}
 #nav button:hover{border-color:var(--acc)}
 body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
+/* ---------- telefon: her slayt kendi içinde kaydırılır, ◀ ▶ ya da yana kaydırma sayfa çevirir ---------- */
+.open3d{display:none}
+@media (max-width:900px),(max-height:500px){
+  .slide{padding:50px 16px 64px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .kick{font-size:11px}
+  h1{font-size:28px;margin:4px 0 8px}
+  .sub{font-size:15px}
+  .cover{justify-content:flex-start;padding-top:80px}
+  .cover h1{font-size:44px}
+  .cover .sub{font-size:18px}
+  .cover .ru{position:static;margin-top:24px}
+  .content{flex:none;margin-top:16px}
+  .topics{grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+  .topics button{font-size:13px;padding:8px;gap:8px}
+  .topics button i{width:22px;height:22px;font-size:11px}
+  .tpanes{margin-top:14px}
+  .tp,.tp-ops,.tp-gal{position:static;grid-template-columns:1fr;gap:18px}
+  .vis{display:block}
+  .ekv canvas,.opcv canvas{max-height:none;height:auto}
+  .txt{overflow:visible;padding-right:0}
+  .txt .lead{font-size:15px}
+  .txt dt{font-size:15px}
+  .txt dd{font-size:14px}
+  .tp-full.on{display:block;text-align:center;padding:24px 12px;background:var(--pan);border:1px solid var(--line);border-radius:4px}
+  .tp-full iframe{display:none}
+  .open3d{display:inline-block;font:700 18px "Segoe UI";color:#fff;background:var(--acc);padding:12px 20px;border-radius:3px;text-decoration:none}
+  .open3d small{display:block;margin-top:4px;font:600 11px "Segoe UI";letter-spacing:.12em;opacity:.85}
+  .gseg button span{display:none}
+  .gview img,.gview canvas{flex:none;aspect-ratio:16/9;height:auto}
+  .gview>em{font-size:18px}
+  .gview span{font-size:9px;letter-spacing:.08em}
+  .gdesc{min-height:0}
+  #opinfo p,#opinfo li{font-size:14px}
+  .rl{grid-template-columns:1fr;height:auto;gap:24px}
+  .tl{height:auto;gap:18px}
+  .tl::before{display:none}
+  .tl li{grid-template-columns:36px 1fr;gap:4px 12px}
+  .tl li::before{width:32px;height:32px;font-size:14px}
+  .tl b{font-size:17px}
+  .tl span{font-size:14px}
+  .tl .tr-in{grid-column:2;text-align:left;font-size:17px;border-bottom:0;padding-left:0;margin-left:0}
+  .sp{padding:22px 16px;gap:14px}
+  .end .ru{font-size:54px}
+  #nav{bottom:10px;right:10px}
+}
 </style>
 </head>
 <body>
@@ -188,7 +233,7 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
     </div>
 
     <div class="tp tp-full">
-      <iframe allow="fullscreen" allowfullscreen data-src="gemi.html?v=2612031532" title="6 odalı denizaltı: odalar ve istasyonlar"></iframe>
+      <a class="open3d" href="gemi.html?v=2612031900" target="_blank" rel="noopener">3D planı aç ›<small>ODALAR VE İSTASYONLAR · YENİ SEKMEDE</small></a><iframe allow="fullscreen" allowfullscreen data-src="gemi.html?v=2612031900" title="6 odalı denizaltı: odalar ve istasyonlar"></iframe>
     </div>
 
     <div class="tp tp-gal">
@@ -262,10 +307,10 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
   <input id="tokIn" type="password" placeholder="github_pat_… ya da ghp_…" autocomplete="off">
   <button id="tokOk">ANAHTARI KAYDET VE GÖNDER</button>
 </div>
-<script src="tarihler.js?v=2612031532"></script>
-<script src="ops_anim.js?v=2612031532"></script>
-<script src="gemi_anim.js?v=2612031532"></script>
-<script src="ekip_anim.js?v=2612031532"></script>
+<script src="tarihler.js?v=2612031900"></script>
+<script src="ops_anim.js?v=2612031900"></script>
+<script src="gemi_anim.js?v=2612031900"></script>
+<script src="ekip_anim.js?v=2612031900"></script>
 <script>
 const OPINFO={kacis:{t:"Operasyon 1 · Kaçış",d:"Jam sürümündeki bölümün genişletilmiş hâli. Ekip çalınan Amerikan sonarını Sovyet sularına götürür: mayınlı bir kanyondan geçilir, arızalar art arda gelir, Amerikan torpidoları savuşturulur. Oyuncular gemiyi ve odaları bu operasyonda öğrenir.",s:["Çalınan sonarla yola çık","Kanyondan geç: arızaları düzelt, torpidolardan kaç","Sovyet sularına ulaş"]},
  av:{t:"Operasyon 2 · Av",d:"Kaçış bitince açılır. Hedef bir Amerikan uçak gemisi. Ekip düşman gemilerinin arasından fark edilmeden geçer; sessiz seyir burada asıl sınavını verir. Radar odası hedefin karesini bulur, torpido odası ateşler, ardından gemi tam hızla açık denize kaçar.",s:["Amerikan gemilerinin arasından sessizce geç","Uçak gemisi radarda belirir","Radar kareyi söyler, torpido ateşlenir","Tam hızla açık denize kaç, izini kaybettir"]},
@@ -277,7 +322,7 @@ function opLoop(n){const cv=document.getElementById("opcv"),x=cv.getContext("2d"
 opRender();
 function opSync(){const on=document.getElementById("icerik").classList.contains("on")&&tcur===3;if(on&&!opRaf){opT0=performance.now();opRaf=requestAnimationFrame(opLoop)}if(!on&&opRaf){cancelAnimationFrame(opRaf);opRaf=null}}
 const TB=[...document.querySelectorAll(".topics button")],TP=[...document.querySelectorAll(".tp")];let tcur=0;
-function topic(i){tcur=i;TB.forEach((b,j)=>b.classList.toggle("on",j===i));TP.forEach((p,j)=>p.classList.toggle("on",j===i));const f=TP[i].querySelector("iframe[data-src]");if(f&&!f.src)f.src=f.dataset.src;opSync();galSync();ekSync();}
+function topic(i){tcur=i;TB.forEach((b,j)=>b.classList.toggle("on",j===i));TP.forEach((p,j)=>p.classList.toggle("on",j===i));const f=TP[i].querySelector("iframe[data-src]");if(f&&!f.src&&!matchMedia("(max-width:900px),(max-height:500px)").matches)f.src=f.dataset.src;opSync();galSync();ekSync();}
 TB.forEach((b,i)=>b.onclick=()=>topic(i));
 const GAL=[{"a": "sigorta", "t": "Sigorta kutusu", "r": "ELEKTRİK ODASI", "j": "media/kapsam/hd_sigorta.webp", "d": "Jam'deki sigorta panosu aynen elektrik odasına taşınır. Elektrik kesintisi bir zorunlu eventtir: yaklaşık 4 dakikada bir gemide ışıklar söner."}, {"a": "kablo", "t": "Dümen kabloları", "r": "ELEKTRİK ODASI", "j": "media/kapsam/hd_kablo.webp", "d": "Jam'deki dümen elektriği (kablo bulmacası) aynen elektrik odasına taşınır. Arızada direksiyon kilitlenir."}, {"a": "oksijen", "t": "Oksijen basıncı", "r": "YATAKHANE", "j": "media/kapsam/hd_oksijen.webp", "d": "Jam'deki oksijen basınç istasyonu yatakhaneye taşınır. Basınç kendi kendine sürekli dolar."}, {"a": "radar", "t": "Radyo ve sonar şifresi", "r": "RADAR ODASI", "j": "media/kapsam/hd_frekans.webp", "d": "Jam'deki radyo ve sonar şifresi aynen radar odasına taşınır. Radar düşman gemilerinin yerini gösterir; açmak için önce Amerikan sonarının şifresi çözülür."}, {"a": "atesh", "t": "Torpido ateşleme", "r": "TORPİDO ODASI", "j": "media/kapsam/hd_torpido.webp", "d": "Radar odası düşmanın yerini görür ama nişangâhı yoktur. Torpido odasının nişangâhı vardır ama düşmanı göremez. Vuruş ancak iki oda konuşursa olur."}, {"a": "karsi", "t": "Karşı torpido", "r": "TORPİDO ODASI", "j": "media/torpido_imha.webp", "d": "Bize atılan torpidolar radarda kırmızı görünür. Torpido odasındaki joystick ile güdümlü karşı torpido atılır."}, {"a": "harita", "t": "3D seyir haritası", "r": "KAPTAN ODASI", "j": null, "d": "Kaptan odasındaki masada denizin 3D modeli durur. Sonar her dalga attığında harita aydınlanır."}, {"a": "pano", "t": "Arıza panosu", "r": "KAPTAN ODASI", "j": null, "d": "Her odanın panoda bir lambası vardır. Bir odada arıza çıkınca o odanın lambası kırmızı yanıp söner."}, {"a": "otopilot", "t": "Otopilot", "r": "KAPTAN ODASI", "j": null, "d": "Gelişmiş bir otopilot gemiyi kısa süre için doğru yöne kendisi götürür. Böylece kaptan da arada başka işlere katılabilir."}, {"a": "boru", "t": "Konuşma boruları", "r": "KAPTAN ODASI", "j": null, "d": "İki çeşit ses vardır. 80'lerin denizaltılarındaki haberleşmeyi oynanabilir biçimde yansıtır."}, {"a": "mayin", "t": "Sonar ile mayın tespiti", "r": "RADAR ODASI", "j": null, "d": "Radar odasında sonar da vardır. Sonarcı yol üzerindeki mayınları bulup işaretler."}, {"a": "fan", "t": "Havalandırma fanları", "r": "YATAKHANE", "j": null, "d": "Yatakhanedeki fanlar gemiye hava verir ama gürültü yapar. Açık kalırsa sessizliği bozar, kapalı kalırsa oksijen tehlikeye girer."}, {"a": "yakit", "t": "Yakıt hattı", "r": "MOTOR VE AKÜ", "j": null, "d": "Gemi hareket etmek için yakıt kullanır. Motor durursa gemi de durur."}, {"a": "aku", "t": "Akü", "r": "MOTOR VE AKÜ", "j": null, "d": "Akü bozulursa motor hızının yarısını kaybeder."}, {"a": "isinma", "t": "Dizel motor ısısı", "r": "MOTOR VE AKÜ", "j": null, "d": "Motor çalıştıkça ısınır. Blok kızarır, buhar tüsler, ibre sarıdan kırmızıya geçer."}, {"a": "sessizlik", "t": "Sessiz seyir", "r": "GEMİ GENELİ", "j": null, "d": "Yolda bazı düşman gemileri tam üstümüzden geçer. Geminin dinleme alanı 3D haritada turuncu görünür. Gemideki her ses sayılır."}, {"a": "hasar", "t": "Yangın, su alma, batma", "r": "GEMİ GENELİ", "j": null, "d": "Bunlar bulmaca değildir; ekibin hatalarının cezası olarak çıkan, herkesin yapabileceği küçük işlerdir."}];
 let gi=0,gT=null,gRaf=null,gCtx=null,gT0=0,gg="j";const gview=document.getElementById("gview"),gsel=document.getElementById("gsel");
@@ -325,9 +370,14 @@ document.getElementById("next").onclick=()=>show(cur+1);
 function key(k){if(slides[cur].id==="icerik"){if((k==="ArrowRight"||k==="PageDown")&&tcur<3){topic(tcur+1);return}if((k==="ArrowLeft"||k==="PageUp")&&tcur>0){topic(tcur-1);return}}if(k==="ArrowRight"||k==="PageDown")show(cur+1);else if(k==="ArrowLeft"||k==="PageUp")show(cur-1);}
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;key(e.key)});
 addEventListener("message",e=>{if(e.data&&e.data.deckKey)key(e.data.deckKey)});
+/* dokunmatik: yana kaydırınca sayfa (ve İçerik'te sekme) değişir; yukarı aşağı kaydırma slaydı kaydırır */
+let tX=null,tY=0;
+addEventListener("touchstart",e=>{if(e.target.closest("canvas,button,input,a"))return;tX=e.touches[0].clientX;tY=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{if(tX===null)return;const dx=e.changedTouches[0].clientX-tX,dy=e.changedTouches[0].clientY-tY;tX=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)key(dx<0?"ArrowRight":"ArrowLeft")},{passive:true});
 addEventListener("hashchange",()=>{const n=parseInt(location.hash.slice(1));if(n&&n-1!==cur)show(n-1)});
 show((parseInt(location.hash.slice(1))||1)-1);
 </script>
-<script src="sunum.js?v=2612031532" defer></script>
+<script src="sunum.js?v=2612031900" defer></script>
 </body>
 </html>

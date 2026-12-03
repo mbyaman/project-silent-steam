@@ -1,5 +1,5 @@
 /* Sayfa içi yazı düzenleyici.
-   Kullanım: üstteki "✎ DÜZENLE" düğmesi (ya da E tuşu) → yazılara tıklayıp doğrudan yazın →
+   Kullanım: sol üstteki GELİŞTİRİCİ düğmesi → "✎ DÜZENLE" düğmesi (ya da E tuşu) → yazılara tıklayıp doğrudan yazın →
    "KAYDET" güncel sayfa dosyasını indirir → GitHub'a yükleyin (pencere adım adım gösterir).
    Yazdıklarınız bu tarayıcıda taslak olarak da saklanır; sayfayı kapatsanız da kaybolmaz.
 
@@ -186,7 +186,7 @@ body.ps-edit #psEditBar{display:flex}
         if(e.key==='Enter'){e.preventDefault();if(e.shiftKey&&!e.target.hasAttribute('data-fill'))document.execCommand('insertLineBreak');else e.target.blur();}
         else if(e.key==='Escape')e.target.blur();}
       return;}
-    if((e.key==='e'||e.key==='E')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopImmediatePropagation();toggle();return;}
+    if((e.key==='e'||e.key==='E')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.body.classList.contains('dev')){e.preventDefault();e.stopImmediatePropagation();toggle();return;}
     if(editing&&e.key==='Escape'){e.stopImmediatePropagation();toggle();}
   },true);
   const ui=t=>t&&t.closest&&t.closest('#psEditBar,#psNote,#psSaved,#psVersions,.ps-edit-btn');
@@ -199,5 +199,5 @@ body.ps-edit #psEditBar{display:flex}
     if(d.hash!==hash){try{localStorage.setItem(KEY+':eski',JSON.stringify(d));localStorage.removeItem(KEY);}catch(e){}
       say('SAYFA GÜNCELLENMİŞ · ESKİ TASLAK KALDIRILDI');return;}
     draft=Object.assign({items:{},notes:{},fill:{}},d);applyDraft();
-    if(dirty())say('BU TARAYICIDA KAYDEDİLMEMİŞ DÜZENLEMELER VAR · ✎ DÜZENLE → KAYDET');})();
+    if(dirty()&&document.body.classList.contains('dev'))say('BU TARAYICIDA KAYDEDİLMEMİŞ DÜZENLEMELER VAR · ✎ DÜZENLE → KAYDET');})();
 })();

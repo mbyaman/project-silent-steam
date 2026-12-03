@@ -412,6 +412,163 @@ table.cmp{position:absolute;left:680px;right:100px;top:150px;width:820px;border-
 .s-road .lead{max-width:1300px;font-size:24px}
 .s-gal h2{font-size:50px;white-space:nowrap}
 
+
+/* ---------- TELEFON: slaytlar alt alta, sayfa kaydırılır (body.mob; JS (max-width:900px),(max-height:500px) ile açar) ---------- */
+.open3d{display:none}
+html.mob,body.mob{height:auto;overflow-x:hidden;overflow-y:auto}
+body.mob{user-select:text;-webkit-text-size-adjust:100%}
+body.mob #rotate{display:none!important}
+body.mob #progress{display:none}
+body.mob #stage{position:static;transform:none!important;width:auto;height:auto;overflow:visible;padding-top:34px}
+body.mob #stage::before,body.mob #stage::after{display:none}
+body.mob .slide{position:relative;inset:auto;opacity:1;visibility:visible;transform:none!important;transition:none;
+  padding:30px 18px 26px;border-bottom:1px solid var(--line);overflow:hidden;scroll-margin-top:34px}
+body.mob .slide .bar{display:none}
+body.mob .slide .foot{position:static;margin-top:22px;font-size:10px;letter-spacing:.14em}
+body.mob .slide :where(.left,.right,.cards,.grid,.player,.txt,.gal,.ekv,.opv,.frame,.s-head,table.cmp,.checks,.side,.tech,.road,.later,
+  .salesbox,.collage,.why,.quote,.inner,.meta,.jam-medal,.icon,.pal,.c1,.hint,.nums){
+  position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto;height:auto;margin-top:18px}
+body.mob .slide .s-head,body.mob .slide .left,body.mob .slide .inner{margin-top:0}
+
+/* yazı boyları */
+body.mob h1{font-size:54px}
+body.mob h2{margin-top:10px;font-size:34px!important;white-space:normal!important;line-height:1}
+body.mob .label{font-size:11px;letter-spacing:.18em}
+body.mob .lead,body.mob .txt .lead,body.mob .s-cmp .left .lead{margin-top:14px;font-size:17px!important;line-height:1.45;max-width:none}
+body.mob .card{padding:16px 16px}
+body.mob .card h3{font-size:21px}
+body.mob .card p{font-size:15px}
+body.mob .card .k{font-size:11px}
+body.mob .txt dt{font-size:16px}
+body.mob .txt dd{font-size:15px}
+body.mob .row{grid-template-columns:86px 1fr;gap:10px;padding:10px 0}
+body.mob .row b{font-size:11px}
+body.mob .row span{font-size:15px}
+body.mob .quote{font-size:15px!important;padding-left:14px}
+body.mob .shot{outline-offset:4px}
+body.mob .shot figcaption{font-size:10px;top:-11px;left:10px;padding:3px 7px}
+
+/* ızgaralar tek sütun */
+body.mob .cards,body.mob .s-diff .cards.c4{grid-template-columns:1fr;gap:18px}
+body.mob .s-hook .right{height:auto;aspect-ratio:16/9}
+body.mob .s-story .grid{grid-template-columns:1fr 1fr;gap:22px 12px}
+
+/* kapak */
+body.mob .s-cover>*:not(.bg){position:relative;z-index:1}
+body.mob .s-art .collage .shot{position:relative}
+body.mob .s-cover{padding:0;min-height:calc(100svh - 34px);display:flex;flex-direction:column;justify-content:space-between}
+body.mob .s-cover .inner{padding:34px 18px 0}
+body.mob .s-cover h1{font-size:46px;margin-top:12px}
+body.mob .s-cover .cyr{font-size:14px;letter-spacing:.3em}
+body.mob .s-cover .lead{font-size:18px!important}
+body.mob .s-cover .badges{margin-top:20px}
+body.mob .stamp{font-size:13px;padding:4px 10px}
+body.mob .s-cover .jam-medal{position:absolute;right:10px!important;top:8px!important;width:96px;margin:0}
+body.mob .jam-medal .medal-svg{width:84px;height:126px}
+body.mob .jam-medal .plate{width:112px;margin-left:-8px;padding:6px 6px}
+body.mob .jam-medal .plate span{font-size:7px;letter-spacing:.14em}
+body.mob .jam-medal .plate b{font-size:16px}
+body.mob .jam-medal .plate i{font-size:7px}
+body.mob .s-cover .meta{display:flex;gap:14px;padding:0 18px 24px;margin-top:28px}
+body.mob .s-cover .meta img{width:52px;height:52px}
+body.mob .s-cover .meta span{font-size:11px}
+body.mob .s-cover .icon{display:none}
+body.mob .s-cover .inner{padding-right:110px}
+
+/* video */
+body.mob .s-video .player{width:100%;height:auto;aspect-ratio:16/9}
+body.mob .s-video .play{width:64px;height:64px;margin:-32px 0 0 -32px}
+body.mob .s-video .play::after{left:25px;top:18px;border-left-width:20px;border-top-width:14px;border-bottom-width:14px}
+body.mob .s-video .hint{font-size:10px;left:12px;bottom:10px}
+
+/* jam'den steam'e */
+body.mob .s-cmp .nums b{font-size:32px}
+body.mob .s-cmp .nums b i{font-size:24px}
+body.mob .s-cmp .nums span{font-size:10px}
+body.mob table.cmp{width:100%}
+body.mob .cmp th{font-size:10px;letter-spacing:.12em;padding-right:8px}
+body.mob .cmp td{font-size:13px;padding:9px 8px 9px 0;width:auto!important}
+body.mob .cmp td:first-child{font-size:9px;letter-spacing:.08em;padding-top:11px}
+
+/* ekip, operasyonlar, 3D */
+body.mob .ekv{aspect-ratio:16/9}
+body.mob .ekbtn{font-size:10px;padding:5px 8px;right:6px;top:6px}
+body.mob .s-crew .hint{font-size:10px;margin-top:10px}
+body.mob .opv{aspect-ratio:960/460}
+body.mob .optabs button{font-size:16px}
+body.mob #opinfo h4{font-size:20px}
+body.mob #opinfo p{font-size:15px}
+body.mob #opinfo li{font-size:14px}
+body.mob .s-sub .s-head{display:block}
+body.mob .s-sub .s-head p{font-size:15px;margin-top:12px}
+body.mob .s-sub .frame{padding:26px 18px 22px;background:var(--panel);text-align:center}
+body.mob .s-sub .frame iframe{display:none}
+body.mob .open3d{display:inline-block;font:400 22px var(--head);color:#fff;background:var(--red-d);border:1px solid var(--red);padding:12px 22px;text-decoration:none;text-transform:uppercase}
+body.mob .open3d small{display:block;margin-top:6px;font:11px var(--mono);letter-spacing:.12em;color:#f0d8d0;text-transform:none}
+
+/* görevler galerisi */
+body.mob .gal{display:block}
+body.mob .gseg{grid-template-columns:1fr 1fr;gap:6px}
+body.mob .gseg button{padding:8px 10px;gap:8px}
+body.mob .gseg b{font-size:15px}
+body.mob .gseg span{display:none}
+body.mob .gseg i{font-size:22px}
+body.mob .gsel button{font-size:10px;padding:5px 7px}
+body.mob .gview{gap:8px}
+body.mob .gview img,body.mob .gview canvas{flex:none;aspect-ratio:16/9;height:auto}
+body.mob .gview>em{font-size:18px}
+body.mob .gview span{font-size:9px;letter-spacing:.1em}
+body.mob .gtitle{font-size:20px}
+body.mob .gtitle small{display:block;margin:6px 0 0;font-size:10px}
+body.mob .gdesc{font-size:15px;min-height:0}
+
+/* görsel kimlik */
+body.mob .s-art .c1{aspect-ratio:760/330}
+body.mob ul.list li{font-size:16px;padding-left:22px}
+body.mob ul.list li::before{top:8px;width:8px;height:8px}
+body.mob .pal-grid{grid-template-columns:1fr 1fr;gap:10px}
+body.mob .chip{height:78px;padding:6px}
+body.mob .chip b{font-size:10px}
+body.mob .chip span,body.mob .chip i{font-size:8px}
+
+/* kitle, pazar */
+body.mob .s-market .why{display:block;padding-top:14px}
+body.mob .s-market .why p{font-size:15px;margin-top:8px}
+body.mob table.sales,body.mob .sales tbody,body.mob .sales tr,body.mob .sales td{display:block;width:auto!important}
+body.mob .sales thead{display:none}
+body.mob .sales tr{padding:12px 0;border-bottom:1px solid var(--line)}
+body.mob .sales td{border:0;padding:3px 0;font-size:14px}
+body.mob .sales td:first-child{font-size:18px}
+body.mob .sales td:nth-child(2)::before,body.mob .sales td:nth-child(3)::before,body.mob .sales td:nth-child(4)::before{display:inline-block;width:62px;font:10px var(--mono);letter-spacing:.12em;color:var(--mute);font-weight:400}
+body.mob .sales td:nth-child(2)::before{content:"MODEL"}
+body.mob .sales td:nth-child(3)::before{content:"SATIŞ"}
+body.mob .sales td:nth-child(4)::before{content:"NE YAPTI"}
+body.mob .sales tr.jam td:first-child{padding-left:0}
+body.mob .s-sales .take{font-size:15px}
+
+/* bugün */
+body.mob .checks{grid-template-columns:1fr}
+body.mob .checks div{font-size:15px;padding:8px 0}
+body.mob .s-status .side .shot{height:auto;aspect-ratio:16/9}
+body.mob .s-status .todo div{font-size:15px}
+body.mob .tech span{font-size:10px;padding:5px 8px}
+
+/* yayın planı */
+body.mob .road,body.mob .s-road .road{grid-template-columns:1fr;gap:22px}
+body.mob .road::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto}
+body.mob .phase{padding:0 0 0 38px}
+body.mob .s-road .phase h3{font-size:21px}
+body.mob .s-road .phase li{font-size:15px}
+body.mob .phase .when{margin-top:10px}
+body.mob .slide .phase .when .date{font-size:24px}
+body.mob .s-road .later{font-size:15px}
+
+/* kapanış */
+body.mob .s-end{padding:40px 18px 26px}
+body.mob .s-end .logo{width:100%}
+body.mob .s-end h2 small{font-size:12px;letter-spacing:.24em}
+body.mob .s-end .contact{flex-direction:column;gap:18px}
+body.mob .s-end .contact span{font-size:17px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -588,7 +745,7 @@ table.cmp{position:absolute;left:680px;right:100px;top:150px;width:820px;border-
     </div>
     <p>Kaptan odası, radar, torpido, elektrik, motor ve akü, yatakhane. Her odanın kendi istasyonları vardır; ekip gemiye dağılmak zorundadır. Fareyle çevirin, yakınlaştırın, tam ekranda inceleyin.</p>
   </div>
-  <figure class="shot frame"><iframe allow="fullscreen" allowfullscreen data-src="gemi.html?v=2612032100" title="6 odalı denizaltı: odalar ve istasyonlar"></iframe><figcaption>3D PLAN · ÇEVİR, YAKINLAŞTIR, TAM EKRAN</figcaption></figure>
+  <figure class="shot frame"><iframe allow="fullscreen" allowfullscreen data-src="gemi.html?v=2612031900" title="6 odalı denizaltı: odalar ve istasyonlar"></iframe><a class="open3d" href="gemi.html?v=2612031900" target="_blank" rel="noopener">3D planı aç ›<small>ODALAR VE İSTASYONLAR · YENİ SEKMEDE</small></a><figcaption>3D PLAN · ÇEVİR, YAKINLAŞTIR, TAM EKRAN</figcaption></figure>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
   <div class="foot"><span>DENİZALTI</span><span class="num"></span></div>
 </section>
@@ -814,9 +971,9 @@ table.cmp{position:absolute;left:680px;right:100px;top:150px;width:820px;border-
 <div id="theater"><video playsinline="" preload="none" controls=""></video><div class="skip">ESC: KAPAT · BOŞLUK: OYNAT / DURAKLAT</div></div>
 <div id="rotate">TELEFONU YAN ÇEVİR</div>
 
-<script src="gemi_anim.js?v=2612032100"></script>
-<script src="ops_anim.js?v=2612032100"></script>
-<script src="ekip_anim.js?v=2612032100"></script>
+<script src="gemi_anim.js?v=2612031900"></script>
+<script src="ops_anim.js?v=2612031900"></script>
+<script src="ekip_anim.js?v=2612031900"></script>
 <script>
 /* =====================================================================
    DOLDURULACAK ALANLAR — buraya yazın. Boş ('') kalan alan:
@@ -832,7 +989,7 @@ const stage=document.getElementById('stage');
 const slides=[...document.querySelectorAll('.slide')],N=slides.length;
 const toast=document.getElementById('toast'),progress=document.getElementById('progress');
 const theater=document.getElementById('theater'),tv=theater.querySelector('video');
-let cur=0,t0=null,tSlide=Date.now();
+let cur=0,t0=null,tSlide=Date.now(),mob=false;
 
 function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener('resize',fit);fit();
@@ -864,7 +1021,9 @@ function show(n,dir){
   cur=n;tSlide=Date.now();progress.style.width=((cur+1)/N*100)+'%';
   history.replaceState(null,'','#'+(cur+1));post();onSlide();
 }
-function go(d){if(stopVideo())return;if(t0===null&&d>0)t0=Date.now();show(cur+d);}
+function go(d){if(stopVideo())return;if(t0===null&&d>0)t0=Date.now();
+  if(mob){slides[Math.max(0,Math.min(N-1,cur+d))].scrollIntoView({behavior:'smooth'});return;}   // telefonda kaydırarak
+  show(cur+d);}
 
 /* video: tıkla ya da V */
 let ownFs=false;
@@ -927,19 +1086,21 @@ addEventListener('keydown',e=>{
 });
 addEventListener('click',e=>{
   if(theater.contains(e.target))return;
-  if(e.target.closest&&e.target.closest('a[href],button,canvas,iframe,input,.gal,.optabs'))return;  // bağlantı ve kontroller sayfa çevirmez                // bağlantıya tıklamak sayfa çevirmez
-  if(e.target.closest('[data-video]')&&slides[cur].contains(e.target)){playHere();return;}
+  const vid=e.target.closest&&e.target.closest('[data-video]');
+  if(mob){if(vid){show(slides.indexOf(vid.closest('.slide')));playHere();}return;}   // telefonda dokunmak sayfa çevirmez
+  if(e.target.closest&&e.target.closest('a[href],button,canvas,iframe,input,.gal,.optabs'))return;  // bağlantı ve kontroller sayfa çevirmez
+  if(vid&&slides[cur].contains(e.target)){playHere();return;}
   go(e.clientX<innerWidth*0.3&&cur>0?-1:1);});
 let tx=null;
 addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
-addEventListener('touchend',e=>{if(tx===null||theater.classList.contains('on')){tx=null;return;}const dx=e.changedTouches[0].clientX-tx;tx=null;
+addEventListener('touchend',e=>{if(mob||tx===null||theater.classList.contains('on')){tx=null;return;}const dx=e.changedTouches[0].clientX-tx;tx=null;
   if(Math.abs(dx)>40)go(dx<0?1:-1);},{passive:true});
 
 /* ---------- Steam sürümü slaytları: galeri, operasyonlar, ekip animasyonu, 3D plan, tarihler ---------- */
 const $id=id=>document.getElementById(id);
 
 /* 3D plan: slayt ilk açıldığında yüklenir */
-function lazyFrames(){slides[cur].querySelectorAll('iframe[data-src]').forEach(f=>{if(!f.getAttribute('src'))f.src=f.dataset.src;});}
+function lazyFrames(){if(mob)return;slides[cur].querySelectorAll('iframe[data-src]').forEach(f=>{if(!f.getAttribute('src'))f.src=f.dataset.src;});}
 
 /* operasyonlar */
 const OPINFO={kacis:{t:"Operasyon 1 · Kaçış",d:"Jam sürümündeki bölümün genişletilmiş hâli. Ekip çalınan Amerikan sonarını Sovyet sularına götürür: mayınlı bir kanyondan geçilir, arızalar art arda gelir, Amerikan torpidoları savuşturulur. Oyuncular gemiyi ve odaları bu operasyonda öğrenir.",s:["Çalınan sonarla yola çık","Kanyondan geç: arızaları düzelt, torpidolardan kaç","Sovyet sularına ulaş"]},
@@ -995,11 +1156,11 @@ ekc.addEventListener('click',e=>{const r=ekc.getBoundingClientRect(),px=(e.clien
 
 /* tek animasyon döngüsü: yalnızca açık slayttaki tuvaller çizilir */
 let animSlide=-1,animT0=0;
-function frame(n){const s=slides[cur];
+function frame(n){const ls=mob?[...vis]:[slides[cur]];
   if(animSlide!==cur){animSlide=cur;animT0=n;ekT=0;opT0=n;}
-  s.querySelectorAll('canvas[data-anim]').forEach(c=>{const x=c._x||(c._x=c.getContext('2d'));if(!c._t0)c._t0=n;window.ANIM[c.dataset.anim](x,(n-c._t0)/1000);});
-  if(s.contains(ekc)){if(ekPlay)ekT+=(n-ekLast)/1000;window.EKIP(ekx,ekT);}
-  if(s.contains(opcv)){const i=window.OPS[op](opx,(n-opT0)/1000);document.querySelectorAll('#opinfo li').forEach((l,j)=>l.classList.toggle('on',j===i));}
+  ls.forEach(s=>s.querySelectorAll('canvas[data-anim]').forEach(c=>{const x=c._x||(c._x=c.getContext('2d'));if(!c._t0)c._t0=n;window.ANIM[c.dataset.anim](x,(n-c._t0)/1000);}));
+  if(ls.some(s=>s.contains(ekc))){if(ekPlay)ekT+=(n-ekLast)/1000;window.EKIP(ekx,ekT);}
+  if(ls.some(s=>s.contains(opcv))){const i=window.OPS[op](opx,(n-opT0)/1000);document.querySelectorAll('#opinfo li').forEach((l,j)=>l.classList.toggle('on',j===i));}
   ekLast=n;requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 
@@ -1009,11 +1170,21 @@ fetch('tarihler.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}
 
 function onSlide(){lazyFrames();galTimer();}
 
+/* telefon: slaytlar alt alta; ekranın ortasındaki slayt "açık" slayt sayılır, görünen tuvaller çizilir */
+const vis=new Set(),mq=matchMedia('(max-width:900px),(max-height:500px)');
+const seen=new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting?vis.add(en.target):vis.delete(en.target)));
+const mid=new IntersectionObserver(es=>{if(mob)es.forEach(en=>{if(en.isIntersecting)show(slides.indexOf(en.target));});},{rootMargin:'-45% 0px -45% 0px'});
+slides.forEach(s=>{seen.observe(s);mid.observe(s);});
+function setMob(){const was=mob;mob=mq.matches;document.documentElement.classList.toggle('mob',mob);document.body.classList.toggle('mob',mob);
+  if(mob&&!was&&cur>0)slides[cur].scrollIntoView();
+  if(!mob&&was){scrollTo(0,0);slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.classList.toggle('prev',i<cur);});}}
+mq.addEventListener('change',setMob);
+
 applyMode();
-const h=parseInt(location.hash.slice(1),10);show(h>=1&&h<=N?h-1:0);
+const h=parseInt(location.hash.slice(1),10);show(h>=1&&h<=N?h-1:0);setMob();
 </script>
-<script src="sunum.js?v=2612032100" defer></script>
-<script src="editor.js?v=2612032100" defer="" data-root=".slide" data-notes=".slide" data-upload="https://github.com/mbyaman/project-silent-steam/upload/main"></script>
+<script src="sunum.js?v=2612031900" defer></script>
+<script src="editor.js?v=2612031900" defer="" data-root=".slide" data-notes=".slide" data-upload="https://github.com/mbyaman/project-silent-steam/upload/main"></script>
 
 
 </body></html>
