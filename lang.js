@@ -48,7 +48,7 @@ body.lang-en .ps-edit-btn,body.lang-en #psEditBar,body.lang-en #psNote,body.lang
   if(!EN)return;
 
   /* çeviri: kendi yazısı olan her öğe bir birimdir; içindeki küçük etiketlerle birlikte değiştirilir */
-  const ATTR=['data-note','data-title','data-label','alt','title','aria-label','placeholder'];
+  const ATTR=['data-note','data-title','data-label','data-k','alt','title','aria-label','placeholder'];
   const SKIP=/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|SELECT|svg|CANVAS|VIDEO|IFRAME)$/;
   const last=new WeakMap();
   const own=el=>[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());

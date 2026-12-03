@@ -841,5 +841,8 @@ window.I18N_EN={
 "{n} · YATAKHANE": "{n} · QUARTERS",
 "{n} · ELEKTRİK": "{n} · ELECTRICAL",
 "{n} · TORPİDO": "{n} · TORPEDO",
-"{n} · MOTOR · AKÜ": "{n} · ENGINE · BATTERY"
+"{n} · MOTOR · AKÜ": "{n} · ENGINE · BATTERY",
+"SÜRE": "DURATION",
+"ZAMAN": "TIMING",
+"ÇIKIŞ": "RELEASE"
 };
